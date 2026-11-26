@@ -1,6 +1,6 @@
 {
   "format": "vocab-admin-backup-v1",
-  "exportedAt": "2026-11-21T12:58:16.315Z",
+  "exportedAt": "2026-11-26T13:54:04.491Z",
   "vocab": [
     {
       "word": "Excellent",
@@ -3145,6 +3145,114 @@
       "pos": "Động từ",
       "ipa": "/pəˈzes/",
       "meaning": "Sở hữu"
+    },
+    {
+      "word": "Appear",
+      "pos": "Động từ",
+      "ipa": "/əˈpɪər/",
+      "meaning": "Xuất hiện"
+    },
+    {
+      "word": "Disappear",
+      "pos": "Động từ",
+      "ipa": "/ˌdɪsəˈpɪər/",
+      "meaning": "Biến mất"
+    },
+    {
+      "word": "Expire",
+      "pos": "Động từ",
+      "ipa": "/ɪkˈspaɪər/",
+      "meaning": "Hết hạn"
+    },
+    {
+      "word": "Grant",
+      "pos": "Động từ",
+      "ipa": "/ɡrænt/",
+      "meaning": "Ban tặng, cấp cho"
+    },
+    {
+      "word": "Assign",
+      "pos": "Động từ",
+      "ipa": "/əˈsaɪn/",
+      "meaning": "Phân công"
+    },
+    {
+      "word": "Award",
+      "pos": "Động từ / Danh từ",
+      "ipa": "/əˈwɔːrd/",
+      "meaning": "Tặng thưởng / Giải thưởng"
+    },
+    {
+      "word": "Temporary worker",
+      "pos": "Cụm danh từ",
+      "ipa": "/ˈtɛmpəreri ˈwɜːrkər/",
+      "meaning": "Nhân viên thời vụ"
+    },
+    {
+      "word": "Renovate",
+      "pos": "Động từ",
+      "ipa": "/ˈrɛnəveɪt/",
+      "meaning": "Nâng cấp, cải tạo"
+    },
+    {
+      "word": "Liquid",
+      "pos": "Danh từ",
+      "ipa": "/ˈlɪkwɪd/",
+      "meaning": "Chất lỏng"
+    },
+    {
+      "word": "Restrict",
+      "pos": "Động từ",
+      "ipa": "/rɪˈstrɪkt/",
+      "meaning": "Hạn chế"
+    },
+    {
+      "word": "Comply with",
+      "pos": "Cụm động từ",
+      "ipa": "/kəmˈplaɪ wɪð/",
+      "meaning": "Tuân thủ"
+    },
+    {
+      "word": "Be surprised at",
+      "pos": "",
+      "ipa": "",
+      "meaning": "Ngạc nhiên về"
+    },
+    {
+      "word": "Be satisfied with",
+      "pos": "",
+      "ipa": "",
+      "meaning": "Hài lòng về"
+    },
+    {
+      "word": "Be interested in",
+      "pos": "",
+      "ipa": "",
+      "meaning": "Hứng thú với"
+    },
+    {
+      "word": "Be concerned about",
+      "pos": "",
+      "ipa": "",
+      "meaning": "Lo lắng về"
+    },
+    {
+      "word": "Be known for",
+      "pos": "",
+      "ipa": "",
+      "meaning": "Được biết đến với"
+    },
+    {
+      "word": "Be equipped with",
+      "pos": "",
+      "ipa": "",
+      "meaning": "Được trang bị với"
+    },
+    {
+      "word": "Be involved in",
+      "pos": "",
+      "ipa": "",
+      "meaning": "Liên quan đến"
     }
   ],
   "dupeCount": 45
