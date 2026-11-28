@@ -1,6 +1,6 @@
 {
   "format": "vocab-admin-backup-v1",
-  "exportedAt": "2026-11-26T13:54:04.491Z",
+  "exportedAt": "2026-11-28T13:42:13.214Z",
   "vocab": [
     {
       "word": "Excellent",
@@ -3253,6 +3253,72 @@
       "pos": "",
       "ipa": "",
       "meaning": "Liên quan đến"
+    },
+    {
+      "word": "Job opening / vacancy",
+      "pos": "Cụm danh từ",
+      "ipa": "",
+      "meaning": "Cơ hội việc làm / Vị trí trống"
+    },
+    {
+      "word": "Transfer / relocate",
+      "pos": "Động từ",
+      "ipa": "",
+      "meaning": "Chuyển công tác / Di dời"
+    },
+    {
+      "word": "Be qualified / eligible for",
+      "pos": "Cụm tính từ",
+      "ipa": "",
+      "meaning": "Đủ năng lực / đủ điều kiện cho vị trí nào đó"
+    },
+    {
+      "word": "Performance evaluation",
+      "pos": "Cụm danh từ",
+      "ipa": "",
+      "meaning": "Đánh giá năng lực làm việc"
+    },
+    {
+      "word": "Replacement / substitute",
+      "pos": "Danh từ",
+      "ipa": "",
+      "meaning": "Người thay thế"
+    },
+    {
+      "word": "Take a day off",
+      "pos": "Cụm động từ",
+      "ipa": "",
+      "meaning": "Xin nghỉ phép (một ngày hoặc vài ngày)"
+    },
+    {
+      "word": "Paid vacation",
+      "pos": "Cụm danh từ",
+      "ipa": "",
+      "meaning": "Kỳ nghỉ được trả lương"
+    },
+    {
+      "word": "Overtime pay",
+      "pos": "Cụm danh từ",
+      "ipa": "",
+      "meaning": "Tiền làm thêm giờ (tăng ca)"
+    },
+    {
+      "word": "Night shift",
+      "pos": "Cụm danh từ",
+      "ipa": "",
+      "meaning": "Ca làm việc ban đêm"
+    },
+    {
+      "word": "Severance package",
+      "pos": "Cụm danh từ",
+      "ipa": "",
+      "meaning": "Gói trợ cấp thôi việc / trợ cấp thất nghiệp"
+    },
+    {
+      "word": "Maternity leave",
+      "pos": "Cụm danh từ",
+      "ipa": "",
+      "meaning": "Chế độ nghỉ thai sản"
     }
   ],
   "dupeCount": 45
