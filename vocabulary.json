@@ -1,6 +1,6 @@
 {
   "format": "vocab-admin-backup-v1",
-  "exportedAt": "2026-11-28T13:42:13.214Z",
+  "exportedAt": "2026-12-02T11:14:00.404Z",
   "vocab": [
     {
       "word": "Excellent",
@@ -3319,7 +3319,91 @@
       "pos": "Cụm danh từ",
       "ipa": "",
       "meaning": "Chế độ nghỉ thai sản"
+    },
+    {
+      "word": "Customer service",
+      "pos": "Cụm danh từ",
+      "ipa": "/ˈkʌstəmər ˈsɜːrvɪs/",
+      "meaning": "Dịch vụ khách hàng"
+    },
+    {
+      "word": "Bank account",
+      "pos": "Cụm danh từ",
+      "ipa": "/ˈbæŋk əˌkaʊnt/",
+      "meaning": "Tài khoản ngân hàng"
+    },
+    {
+      "word": "Job opening",
+      "pos": "Cụm danh từ",
+      "ipa": "/ˈdʒɑːb ˈoʊpənɪŋ/",
+      "meaning": "Vị trí tuyển dụng / Cơ hội việc làm"
+    },
+    {
+      "word": "Safety rule",
+      "pos": "Cụm danh từ",
+      "ipa": "/ˈseɪfti ruːl/",
+      "meaning": "Quy tắc an toàn"
+    },
+    {
+      "word": "Admission fee",
+      "pos": "Cụm danh từ",
+      "ipa": "/ədˈmɪʃn fiː/",
+      "meaning": "Phí vào cửa"
+    },
+    {
+      "word": "Turnover",
+      "pos": "Danh từ",
+      "ipa": "/ˈtɜːrnoʊvər/",
+      "meaning": "Thu nhập, doanh thu (Nhân sự: tỉ lệ nghỉ việc)"
+    },
+    {
+      "word": "Exceed",
+      "pos": "Động từ",
+      "ipa": "/ɪkˈsiːd/",
+      "meaning": "Vượt qua"
+    },
+    {
+      "word": "Favorable",
+      "pos": "Tính từ",
+      "ipa": "/ˈfeɪvərəbəl/",
+      "meaning": "Thuận lợi, tích cực"
+    },
+    {
+      "word": "Specialist",
+      "pos": "Danh từ",
+      "ipa": "/ˈspeʃəlɪst/",
+      "meaning": "Chuyên gia"
+    },
+    {
+      "word": "Safety regulation",
+      "pos": "Cụm danh từ",
+      "ipa": "/ˈseɪfti ˌreɡjuˈleɪʃn/",
+      "meaning": "Quy định an toàn"
+    },
+    {
+      "word": "Incomparable",
+      "pos": "Tính từ",
+      "ipa": "/ɪnˈkɑːmpərəbəl/",
+      "meaning": "Không so sánh được"
+    },
+    {
+      "word": "Manual",
+      "pos": "Danh từ",
+      "ipa": "/ˈmænjuəl/",
+      "meaning": "Sách hướng dẫn"
+    },
+    {
+      "word": "Income tax",
+      "pos": "Cụm danh từ",
+      "ipa": "/ˈɪnkʌm tæks/",
+      "meaning": "Thuế thu nhập"
+    },
+    {
+      "word": "Work permit",
+      "pos": "Cụm danh từ",
+      "ipa": "/ˈwɜːrk ˌpɜːrmɪt/",
+      "meaning": "Giấy phép làm việc"
     }
   ],
-  "dupeCount": 45
+  "dupeCount": 49
 }
