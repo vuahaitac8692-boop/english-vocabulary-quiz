@@ -1,6 +1,6 @@
 {
   "format": "vocab-admin-backup-v1",
-  "exportedAt": "2026-12-02T11:14:00.404Z",
+  "exportedAt": "2026-12-03T15:21:09.055Z",
   "vocab": [
     {
       "word": "Excellent",
@@ -3403,7 +3403,103 @@
       "pos": "Cụm danh từ",
       "ipa": "/ˈwɜːrk ˌpɜːrmɪt/",
       "meaning": "Giấy phép làm việc"
+    },
+    {
+      "word": "Consider",
+      "pos": "Động từ",
+      "ipa": "/kənˈsɪd.ər/",
+      "meaning": "Cân nhắc, xem xét"
+    },
+    {
+      "word": "Presentation",
+      "pos": "Danh từ",
+      "ipa": "/ˌprez.ənˈteɪ.ʃən/",
+      "meaning": "Bài thuyết trình, buổi trình bày"
+    },
+    {
+      "word": "Annual budget report",
+      "pos": "Cụm danh từ",
+      "ipa": "/ˈæn.ju.əl ˈbʌdʒ.ɪt rɪˌpɔːrt/",
+      "meaning": "Báo cáo ngân sách thường niên"
+    },
+    {
+      "word": "As soon as",
+      "pos": "Liên từ",
+      "ipa": "/əz ˈsuːn əz/",
+      "meaning": "Ngay khi"
+    },
+    {
+      "word": "No later than",
+      "pos": "Cụm từ",
+      "ipa": "/noʊ ˈleɪ.tər ðæn/",
+      "meaning": "Không muộn hơn"
+    },
+    {
+      "word": "Not until",
+      "pos": "Cụm từ",
+      "ipa": "/nɑːt ʌnˈtɪl/",
+      "meaning": "Mãi cho đến khi"
+    },
+    {
+      "word": "Post office",
+      "pos": "Cụm danh từ",
+      "ipa": "/ˈpoʊst ˌɑː.fɪs/",
+      "meaning": "Bưu điện"
+    },
+    {
+      "word": "Around the corner",
+      "pos": "Cụm từ",
+      "ipa": "/əˈraʊnd ðə ˈkɔːr.nər/",
+      "meaning": "Ngay góc đường, gần đây"
+    },
+    {
+      "word": "Supply room",
+      "pos": "Cụm danh từ",
+      "ipa": "/səˈplaɪ ruːm/",
+      "meaning": "Phòng vật tư"
+    },
+    {
+      "word": "Office supplies",
+      "pos": "Cụm danh từ",
+      "ipa": "/ˈɑː.fɪs səˌplaɪz/",
+      "meaning": "Văn phòng phẩm"
+    },
+    {
+      "word": "Mayoral election",
+      "pos": "Cụm danh từ",
+      "ipa": "/ˈmer.ər.əl ɪˈlek.ʃən/",
+      "meaning": "Bầu cử thị trưởng"
+    },
+    {
+      "word": "Overhead compartment / Overhead bin",
+      "pos": "Cụm danh từ",
+      "ipa": "/ˌoʊ.vərˈhed kəmˈpɑːrt.mənt/ ; /ˌoʊ.vərˈhed bɪn/",
+      "meaning": "Khoang chứa đồ trên đầu"
+    },
+    {
+      "word": "Personal belongings",
+      "pos": "Cụm danh từ",
+      "ipa": "/ˈpɜːr.sən.əl bɪˈlɔː.ŋɪŋz/",
+      "meaning": "Đồ đạc cá nhân"
+    },
+    {
+      "word": "Land / Take off",
+      "pos": "Động từ",
+      "ipa": "/lænd/ ; /teɪk ɒf/",
+      "meaning": "Hạ cánh / Cất cánh"
+    },
+    {
+      "word": "Fasten one's seatbelt",
+      "pos": "Cụm động từ",
+      "ipa": "/ˈfæs.ən wʌnz ˈsiːt.belt/",
+      "meaning": "Thắt dây an toàn"
+    },
+    {
+      "word": "Refreshments",
+      "pos": "Danh từ số nhiều",
+      "ipa": "/rɪˈfreʃ.mənts/",
+      "meaning": "Thức ăn nhẹ, đồ giải khát"
     }
   ],
-  "dupeCount": 49
+  "dupeCount": 53
 }
