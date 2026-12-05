@@ -1,6 +1,6 @@
 {
   "format": "vocab-admin-backup-v1",
-  "exportedAt": "2026-12-03T15:21:09.055Z",
+  "exportedAt": "2026-12-05T13:27:56.937Z",
   "vocab": [
     {
       "word": "Excellent",
@@ -3499,7 +3499,169 @@
       "pos": "Danh từ số nhiều",
       "ipa": "/rɪˈfreʃ.mənts/",
       "meaning": "Thức ăn nhẹ, đồ giải khát"
+    },
+    {
+      "word": "Manage to V",
+      "pos": "Cụm động từ",
+      "ipa": "/ˈmæn.ɪdʒ tuː/",
+      "meaning": "Xoay xở, thành công làm gì"
+    },
+    {
+      "word": "Tend to V",
+      "pos": "Cụm động từ",
+      "ipa": "/tend tuː/",
+      "meaning": "Có xu hướng làm gì"
+    },
+    {
+      "word": "Fail to V",
+      "pos": "Cụm động từ",
+      "ipa": "/feɪl tuː/",
+      "meaning": "Thất bại, không làm được gì"
+    },
+    {
+      "word": "Afford to V",
+      "pos": "Cụm động từ",
+      "ipa": "/əˈfɔːrd tuː/",
+      "meaning": "Đủ khả năng (chi trả, làm gì)"
+    },
+    {
+      "word": "Aim to V",
+      "pos": "Cụm động từ",
+      "ipa": "/eɪm tuː/",
+      "meaning": "Đặt mục tiêu làm gì"
+    },
+    {
+      "word": "Offer to V",
+      "pos": "Cụm động từ",
+      "ipa": "/ˈɒf.ər tuː/",
+      "meaning": "Đề nghị, tình nguyện làm gì"
+    },
+    {
+      "word": "Refuse to V",
+      "pos": "Cụm động từ",
+      "ipa": "/rɪˈfjuːz tuː/",
+      "meaning": "Từ chối làm gì"
+    },
+    {
+      "word": "Be willing to V",
+      "pos": "Cụm tính từ",
+      "ipa": "/bi ˈwɪl.ɪŋ tuː/",
+      "meaning": "Sẵn lòng làm gì"
+    },
+    {
+      "word": "Be about to V",
+      "pos": "Cụm tính từ",
+      "ipa": "/bi əˈbaʊt tuː/",
+      "meaning": "Chuẩn bị, sắp sửa làm gì"
+    },
+    {
+      "word": "Be reluctant to V",
+      "pos": "Cụm tính từ",
+      "ipa": "/bi rɪˈlʌk.tənt tuː/",
+      "meaning": "Miễn cưỡng, lưỡng lự khi làm gì"
+    },
+    {
+      "word": "Be supposed to V",
+      "pos": "Cụm tính từ",
+      "ipa": "/bi səˈpoʊzd tuː/",
+      "meaning": "Đáng lẽ, có nghĩa vụ phải làm gì"
+    },
+    {
+      "word": "Be likely to V",
+      "pos": "Cụm tính từ",
+      "ipa": "/bi ˈlaɪ.kli tuː/",
+      "meaning": "Có khả năng làm gì"
+    },
+    {
+      "word": "Be eligible to V",
+      "pos": "Cụm tính từ",
+      "ipa": "/bi ˈel.ɪ.dʒə.bəl tuː/",
+      "meaning": "Đủ điều kiện làm gì"
+    },
+    {
+      "word": "Income",
+      "pos": "Danh từ",
+      "ipa": "/ˈɪn.kʌm/",
+      "meaning": "Thu nhập"
+    },
+    {
+      "word": "Comprehensive",
+      "pos": "Tính từ",
+      "ipa": "/ˌkɑːm.prəˈhen.sɪv/",
+      "meaning": "Toàn diện"
+    },
+    {
+      "word": "Discontinue",
+      "pos": "Động từ",
+      "ipa": "/ˌdɪs.kənˈtɪn.juː/",
+      "meaning": "Ngừng, đình chỉ"
+    },
+    {
+      "word": "Be accustomed to + N/V-ing",
+      "pos": "Cụm tính từ",
+      "ipa": "/bi əˈkʌs.təmd tuː/",
+      "meaning": "Quen với điều gì / quen làm gì"
+    },
+    {
+      "word": "In addition to + N/V-ing",
+      "pos": "Cụm giới từ",
+      "ipa": "/ɪn əˈdɪʃ.ən tuː/",
+      "meaning": "Bên cạnh, ngoài điều gì"
+    },
+    {
+      "word": "Prior to + N",
+      "pos": "Cụm giới từ",
+      "ipa": "/ˈpraɪ.ər tuː/",
+      "meaning": "Trước thời điểm/sự kiện nào đó"
+    },
+    {
+      "word": "Object to + N/V-ing",
+      "pos": "Cụm động từ",
+      "ipa": "/əbˈdʒekt tuː/",
+      "meaning": "Phản đối điều gì / việc làm gì"
+    },
+    {
+      "word": "Be devoted to + N/V-ing",
+      "pos": "Cụm tính từ",
+      "ipa": "/bi dɪˈvoʊ.tɪd tuː/",
+      "meaning": "Tận tâm, cống hiến cho"
+    },
+    {
+      "word": "Be committed to + N/V-ing",
+      "pos": "Cụm tính từ",
+      "ipa": "/bi kəˈmɪt.ɪd tuː/",
+      "meaning": "Cam kết, tận tâm với"
+    },
+    {
+      "word": "Contribute to + N/V-ing",
+      "pos": "Cụm động từ",
+      "ipa": "/kənˈtrɪb.juːt tuː/",
+      "meaning": "Đóng góp, cống hiến cho"
+    },
+    {
+      "word": "Entrance",
+      "pos": "Danh từ",
+      "ipa": "/ˈen.trəns/",
+      "meaning": "Cổng ra vào, lối vào"
+    },
+    {
+      "word": "Accommodate",
+      "pos": "Động từ",
+      "ipa": "/əˈkɑː.mə.deɪt/",
+      "meaning": "Chứa được, đáp ứng, cung cấp chỗ ở"
+    },
+    {
+      "word": "Enhance",
+      "pos": "Động từ",
+      "ipa": "/ɪnˈhæns/",
+      "meaning": "Nâng cao, cải thiện"
+    },
+    {
+      "word": "Work performance",
+      "pos": "Cụm danh từ",
+      "ipa": "/wɜːrk pərˈfɔːr.məns/",
+      "meaning": "Hiệu suất làm việc, năng suất làm việc"
     }
   ],
-  "dupeCount": 53
+  "dupeCount": 57
 }
