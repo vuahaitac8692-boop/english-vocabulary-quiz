@@ -3661,7 +3661,68 @@
       "pos": "Cụm danh từ",
       "ipa": "/wɜːrk pərˈfɔːr.məns/",
       "meaning": "Hiệu suất làm việc, năng suất làm việc"
+    },
+    {
+      "word": "Get off the plane",
+      "pos": "Cụm động từ",
+      "ipa": "/ɡet ɒf ðə pleɪn/",
+      "meaning": "Xuống máy bay"
+    },
+    {
+      "word": "Fountain",
+      "pos": "Danh từ",
+      "ipa": "/ˈfaʊn.tɪn/",
+      "meaning": "Đài phun nước"
+    },
+    {
+      "word": "Conduct an interview",
+      "pos": "Cụm động từ",
+      "ipa": "/kənˈdʌkt ən ˈɪn.tər.vjuː/",
+      "meaning": "Tiến hành phỏng vấn"
+    },
+    {
+      "word": "Photocopier",
+      "pos": "Danh từ",
+      "ipa": "/ˈfoʊ.toʊˌkɑː.pi.ər/",
+      "meaning": "Máy photocopy"
+    },
+    {
+      "word": "Ink cartridge",
+      "pos": "Cụm danh từ",
+      "ipa": "/ɪŋk ˈkɑːr.trɪdʒ/",
+      "meaning": "Hộp mực (máy in)"
+    },
+    {
+      "word": "Internet access",
+      "pos": "Cụm danh từ",
+      "ipa": "/ˈɪn.tər.net ˈæk.ses/",
+      "meaning": "Truy cập internet"
+    },
+    {
+      "word": "Run out of",
+      "pos": "Cụm động từ",
+      "ipa": "/rʌn aʊt ʌv/",
+      "meaning": "Hết (vật tư, hàng hóa, thời gian...)"
+    },
+    {
+      "word": "Monument",
+      "pos": "Danh từ",
+      "ipa": "/ˈmɑː.njə.mənt/",
+      "meaning": "Tượng đài"
+    },
+    {
+      "word": "Jewelry",
+      "pos": "Danh từ",
+      "ipa": "/ˈdʒuː.əl.ri/",
+      "meaning": "Trang sức"
+    },
+    {
+      "word": "Necklace",
+      "pos": "Danh từ",
+      "ipa": "/ˈnek.ləs/",
+      "meaning": "Vòng cổ"
     }
   ],
-  "dupeCount": 57
+  "dupeCount": 57,
+  "updatedAt": "2026-12-08T04:07:30.351Z"
 }
