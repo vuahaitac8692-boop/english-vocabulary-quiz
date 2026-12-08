@@ -417,7 +417,7 @@ function renderBatchFill(){
  $('batchFillCount').textContent=`Câu ${batchFillIndex+1}/${batchFillItems.length}`;$('batchFillScore').textContent=`${batchFillScore}/${batchFillItems.length}`;$('batchFillBar').style.width=(batchFillIndex/batchFillItems.length*100)+'%';
  $('batchFillHint').textContent=batchFillHint?x.meaning:'Nhấn để hiện nghĩa tiếng Việt';$('batchFillHint').classList.toggle('revealed',batchFillHint);
  $('batchFillInstruction').textContent=p.type==='slash'?'Phần màu xám giữ nguyên vị trí. Chỉ nhập vế còn lại.':p.type==='structure'?'Phần cấu trúc màu xám đã cho sẵn. Chỉ nhập phần còn thiếu.':'Nhập từ hoặc cụm từ tiếng Anh hoàn chỉnh.';
- $('batchFillAnswer').value='';$('batchFillAnswer').disabled=false;$('batchFillCheck').disabled=false;$('batchFillNext').disabled=true;$('batchFillFeedback').className='fill-feedback';$('batchFillFeedback').textContent='Nhập đáp án rồi nhấn Kiểm tra.';batchFillLocked=false;$('batchFillAnswer').focus();
+ $('batchFillAnswer').value='';$('batchFillAnswer').disabled=false;$('batchFillAnswer').readOnly=false;$('batchFillCheck').disabled=false;$('batchFillNext').disabled=true;$('batchFillFeedback').className='fill-feedback';$('batchFillFeedback').textContent='Nhập đáp án rồi nhấn Kiểm tra.';batchFillLocked=false;$('batchFillAnswer').focus();
 }
 function checkBatchFill(){
  if(batchFillLocked)return;const x=batchFillItems[batchFillIndex],typed=$('batchFillAnswer').value.trim();if(!typed){$('batchFillFeedback').textContent='Bạn chưa nhập đáp án.';return}
@@ -426,7 +426,7 @@ function checkBatchFill(){
  const ok=accepted.some(a=>normAnswer(a)===normAnswer(typed));batchFillLocked=true;if(ok)batchFillScore++;
  $('batchFillScore').textContent=`${batchFillScore}/${batchFillItems.length}`;$('batchFillFeedback').className='fill-feedback '+(ok?'good':'bad');
  $('batchFillFeedback').textContent=ok?'Chính xác!':'Chưa chính xác. Đáp án cần nhập: '+p.target;
- $('batchFillAnswer').disabled=true;$('batchFillCheck').disabled=true;$('batchFillNext').disabled=false;$('batchFillNext').textContent=batchFillIndex===batchFillItems.length-1?'Hoàn thành':'Câu tiếp theo';
+ $('batchFillAnswer').readOnly=true;$('batchFillAnswer').disabled=false;$('batchFillAnswer').focus();$('batchFillCheck').disabled=true;$('batchFillNext').disabled=false;$('batchFillNext').textContent=batchFillIndex===batchFillItems.length-1?'Hoàn thành':'Câu tiếp theo';
 }
 function nextBatchFill(){if(!batchFillLocked)return;if(++batchFillIndex>=batchFillItems.length){$('batchFillPrompt').textContent='Hoàn thành bài điền từ!';$('batchFillFeedback').className='fill-feedback good';$('batchFillFeedback').textContent=`Bạn trả lời đúng ${batchFillScore}/${batchFillItems.length} từ.`;$('batchFillAnswer').hidden=true;$('batchFillCheck').hidden=true;$('batchFillNext').disabled=true;return}renderBatchFill()}
 function toggleBatchHint(){batchFillHint=!batchFillHint;const x=batchFillItems[batchFillIndex];$('batchFillHint').textContent=batchFillHint?x.meaning:'Nhấn để hiện nghĩa tiếng Việt';$('batchFillHint').classList.toggle('revealed',batchFillHint)}
@@ -443,7 +443,7 @@ function refreshBatchMatch(){
 $('batchStartBtn').onclick=beginBatch;document.querySelectorAll('input[name="batchSelectionMode"]').forEach(r=>r.addEventListener('change',syncBatchSelectionMode));syncBatchSelectionMode();$('batchModeButtons').querySelectorAll('[data-batch-mode]').forEach(b=>b.onclick=()=>setBatchMode(b.dataset.batchMode));
 $('batchFlipBtn').onclick=batchFlipCard;$('batchPrevCard').onclick=()=>{batchCardIndex=Math.max(0,batchCardIndex-1);renderBatchCard()};$('batchNextCard').onclick=()=>{batchCardIndex=(batchCardIndex+1)%batchItems.length;renderBatchCard()};
 $('batchFillCheck').onclick=checkBatchFill;$('batchFillNext').onclick=nextBatchFill;$('batchFillHint').onclick=toggleBatchHint;$('batchFillRestart').onclick=startBatchFill;
-$('batchFillAnswer').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();if(!batchFillLocked)checkBatchFill();else nextBatchFill()}});
+$('batchFillAnswer').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key==='NumpadEnter'){e.preventDefault();e.stopPropagation();if(!batchFillLocked)checkBatchFill();else if(!$('batchFillNext').disabled)nextBatchFill()}});
 $('batchMatchRefresh').onclick=refreshBatchMatch;
 
 function parseText(text){return text.split(/\r?\n/).map(line=>line.trim()).filter(Boolean).map(line=>{let c=line.includes('\t')?line.split('\t'):line.split(/\s{2,}/);return {word:c[0],pos:c[1],ipa:c[2],meaning:c.slice(3).join(' ')}}).filter(x=>x.word&&x.meaning)}
