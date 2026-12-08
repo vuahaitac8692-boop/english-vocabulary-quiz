@@ -26,6 +26,8 @@ table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;p
 details summary{cursor:pointer;font-weight:750;margin:-2px 0 12px}.pill{font-size:12px;background:#e2e8f0;border-radius:20px;padding:3px 8px;color:#334155}.lesson-section-summary{display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;list-style:none;margin:0 0 12px;font-size:1.15rem}.lesson-section-summary::-webkit-details-marker{display:none}.lesson-section-summary:after{content:"▾";margin-left:auto;color:var(--muted)}#lessonsDetails:not([open]) .lesson-section-summary:after{content:"▸"}.lesson-list{display:grid;gap:10px}.lesson-row{border:1px solid var(--line);border-radius:10px;padding:12px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.flashcard{border:1px solid #bfdbfe;background:#eff6ff;border-radius:14px;padding:24px;text-align:center;min-height:170px;display:flex;flex-direction:column;justify-content:center;gap:10px}.flash-word{font-size:29px;font-weight:850;overflow-wrap:anywhere}.flash-meaning{font-size:19px;font-weight:700}.lesson-choice{background:#fff;color:var(--ink);border:1px solid var(--line);text-align:left;white-space:normal;min-height:52px}.lesson-choice.correct{background:#f0fdf4;border-color:#16a34a}.lesson-choice.wrong{background:#fef2f2;border-color:#dc2626}.lesson-choice:disabled{opacity:1}.lesson-feedback{padding:10px;border-radius:9px;margin-top:10px}.lesson-feedback.good{background:#f0fdf4;color:#166534}.lesson-feedback.bad{background:#fef2f2;color:#991b1b}
 @media(max-width:650px){.choices{grid-template-columns:1fr}.qword{font-size:25px}.card{padding:14px}header h1{font-size:20px}}
 
+/* Giao diện rút gọn: bỏ Bài học theo ngày và ba khu vực thêm/dán/xem danh sách từ vựng. Giữ nguyên DOM để các hàm nội bộ cũ không phát sinh lỗi. */
+#lessonsArea,#quickAddDetails,#pasteImportDetails,#vocabDetails{display:none!important}
 /* Ẩn các bài kiểm tra độc lập trên toàn bộ kho; chỉ dùng 3 chế độ trong Ôn tập kho từ vựng theo bài. */
 #bestScoresArea,#matchingArea,#fillArea,#startArea,#quizArea,#resultArea{display:none!important}
 </style>
@@ -63,7 +65,7 @@ details summary{cursor:pointer;font-weight:750;margin:-2px 0 12px}.pill{font-siz
   </div>
   <p class="hint" id="quickAddMsg">Chỉ bắt buộc nhập Từ vựng tiếng Anh và Nghĩa tiếng Việt. Từ loại và Phiên âm được phép để trống; ngày thêm được tự động ghi nhận.</p>
  </details>
- <details>
+ <details id="pasteImportDetails">
   <summary>Thêm nhiều từ bằng cách dán nội dung / thu gọn khu vực nhập</summary>
   <p class="hint">Dán mỗi từ một dòng theo thứ tự: <b>Từ vựng [TAB] Từ loại [TAB] Phiên âm [TAB] Nghĩa tiếng Việt</b>. Có thể copy các dòng từ bảng Word.</p>
   <textarea id="pasteBox" placeholder="Excellent&#9;Tính từ&#9;/ˈeksələnt/&#9;Xuất sắc&#10;Upcoming&#9;Tính từ&#9;/ˈʌpkʌmɪŋ/&#9;Sắp tới"></textarea>
