@@ -25,10 +25,13 @@ textarea{width:100%;min-height:110px;resize:vertical}.hint{color:var(--muted);fo
 table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;padding:9px;border-bottom:1px solid var(--line);vertical-align:top}th{background:#f8fafc;position:sticky;top:0}.tablewrap{overflow:auto;max-height:430px;border:1px solid var(--line);border-radius:9px}.pagination{display:flex;gap:8px;align-items:center;justify-content:flex-end;margin-top:10px}.hidden{display:none!important}
 details summary{cursor:pointer;font-weight:750;margin:-2px 0 12px}.pill{font-size:12px;background:#e2e8f0;border-radius:20px;padding:3px 8px;color:#334155}.lesson-section-summary{display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;list-style:none;margin:0 0 12px;font-size:1.15rem}.lesson-section-summary::-webkit-details-marker{display:none}.lesson-section-summary:after{content:"▾";margin-left:auto;color:var(--muted)}#lessonsDetails:not([open]) .lesson-section-summary:after{content:"▸"}.lesson-list{display:grid;gap:10px}.lesson-row{border:1px solid var(--line);border-radius:10px;padding:12px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.flashcard{border:1px solid #bfdbfe;background:#eff6ff;border-radius:14px;padding:24px;text-align:center;min-height:170px;display:flex;flex-direction:column;justify-content:center;gap:10px}.flash-word{font-size:29px;font-weight:850;overflow-wrap:anywhere}.flash-meaning{font-size:19px;font-weight:700}.lesson-choice{background:#fff;color:var(--ink);border:1px solid var(--line);text-align:left;white-space:normal;min-height:52px}.lesson-choice.correct{background:#f0fdf4;border-color:#16a34a}.lesson-choice.wrong{background:#fef2f2;border-color:#dc2626}.lesson-choice:disabled{opacity:1}.lesson-feedback{padding:10px;border-radius:9px;margin-top:10px}.lesson-feedback.good{background:#f0fdf4;color:#166534}.lesson-feedback.bad{background:#fef2f2;color:#991b1b}
 @media(max-width:650px){.choices{grid-template-columns:1fr}.qword{font-size:25px}.card{padding:14px}header h1{font-size:20px}}
+
+/* Ẩn các bài kiểm tra độc lập trên toàn bộ kho; chỉ dùng 3 chế độ trong Ôn tập kho từ vựng theo bài. */
+#bestScoresArea,#matchingArea,#fillArea,#startArea,#quizArea,#resultArea{display:none!important}
 </style>
 </head>
 <body>
-<header><h1>English Vocabulary Quiz</h1><p>Trắc nghiệm 30 câu • Ghép cặp • Điền chữ còn thiếu 20 từ/10 phút • tính điểm và lưu trên máy</p></header>
+<header><h1>English Vocabulary Quiz</h1><p>Ôn tập theo bài 30 từ hoặc chọn ngẫu nhiên • 3 chế độ học: Chọn thẻ, Điền từ còn thiếu, Ghép cặp</p></header>
 <main>
 <section class="card" id="bestScoresArea"><details open><summary>Điểm số cao nhất — mở rộng / thu gọn</summary><div class="stats"><div class="stat"><strong id="bestQuiz">0/30</strong><span class="hint">Trắc nghiệm chọn nghĩa</span></div><div class="stat"><strong id="bestMatch">0/15</strong><span class="hint">Ghép cặp từ và nghĩa</span></div><div class="stat"><strong id="bestFill">0/20</strong><span class="hint">Điền từ còn thiếu</span></div></div><p class="hint">Chỉ lưu thành tích cao nhất của từng tính năng trên thiết bị này, không cộng dồn điểm giữa các lượt.</p></details></section>
 <section class="card">
@@ -116,11 +119,17 @@ details summary{cursor:pointer;font-weight:750;margin:-2px 0 12px}.pill{font-siz
 <section class="card" id="batchPracticeArea">
  <div class="row between"><h2>Ôn tập kho từ vựng theo bài</h2><span class="pill" id="batchCountPill">0 bài</span></div>
  <p class="hint">Kho được chia thành từng bài 30 từ theo đúng thứ tự trong vocabulary.json và thứ tự bạn thêm từ. Bài cuối có thể ít hơn 30 từ.</p>
- <div class="row" style="margin-bottom:12px">
-  <label>Chọn bài <select id="batchSelect"></select></label>
-  <label>Số từ kiểm tra <select id="batchCount"><option value="all">Toàn bộ bài</option><option value="10">10 từ ngẫu nhiên</option><option value="15">15 từ ngẫu nhiên</option><option value="20">20 từ ngẫu nhiên</option><option value="30">30 từ ngẫu nhiên</option></select></label>
-  <button id="batchStartBtn">Bắt đầu bài</button>
+ <div class="row" style="margin-bottom:12px;gap:14px;align-items:center;flex-wrap:wrap">
+  <label style="display:inline-flex;align-items:center;gap:7px"><input type="radio" name="batchSelectionMode" id="batchModeLesson" value="lesson" checked> Theo bài 30 từ</label>
+  <label style="display:inline-flex;align-items:center;gap:7px"><input type="radio" name="batchSelectionMode" id="batchModeRandom" value="random"> Ngẫu nhiên theo số lượng</label>
  </div>
+ <div class="row" id="batchLessonOptions" style="margin-bottom:12px">
+  <label>Chọn bài <select id="batchSelect"></select></label>
+ </div>
+ <div class="row hidden" id="batchRandomOptions" style="margin-bottom:12px">
+  <label>Số từ trong toàn bộ kho <select id="batchCount"><option value="10">10 từ ngẫu nhiên</option><option value="15">15 từ ngẫu nhiên</option><option value="20">20 từ ngẫu nhiên</option><option value="30">30 từ ngẫu nhiên</option></select></label>
+ </div>
+ <div class="row" style="margin-bottom:12px"><button id="batchStartBtn">Bắt đầu bài</button></div>
  <div id="batchStudy" class="hidden">
   <div class="row between"><strong id="batchTitle">Bài 1</strong><span class="pill" id="batchProgress">0/0</span></div>
   <div class="row" id="batchModeButtons" style="margin:12px 0;gap:8px">
@@ -351,11 +360,25 @@ function renderBatchOptions(){
  if(count){sel.value=String(Math.min(Number(old)||0,count-1))}
  $('batchStartBtn').disabled=!vocab.length;
 }
+function syncBatchSelectionMode(){
+ const mode=document.querySelector('input[name="batchSelectionMode"]:checked')?.value||'lesson';
+ $('batchLessonOptions').classList.toggle('hidden',mode!=='lesson');
+ $('batchRandomOptions').classList.toggle('hidden',mode!=='random');
+ $('batchStartBtn').textContent=mode==='lesson'?'Bắt đầu bài':'Bắt đầu kiểm tra ngẫu nhiên';
+}
 function beginBatch(){
- const group=Number($('batchSelect').value)||0,base=vocab.slice(group*30,group*30+30),n=$('batchCount').value;
+ const mode=document.querySelector('input[name="batchSelectionMode"]:checked')?.value||'lesson';
+ let base=[],title='';
+ if(mode==='lesson'){
+  const group=Number($('batchSelect').value)||0;
+  base=vocab.slice(group*30,group*30+30);title=`Bài ${group+1}`;
+ }else{base=vocab.slice();title='Kiểm tra ngẫu nhiên';}
  if(!base.length)return;
- batchItems=n==='all'?base.slice():shuffle(base).slice(0,Math.min(Number(n)||base.length,base.length));
- batchIndex=0;batchCardIndex=0;$('batchStudy').classList.remove('hidden');$('batchTitle').textContent=`Bài ${group+1} · ${batchItems.length} từ`;setBatchMode('cards');renderBatchCard();$('batchStudy').scrollIntoView({behavior:'smooth',block:'start'});
+ const n=mode==='random'?(Number($('batchCount').value)||10):base.length;
+ batchItems=mode==='random'?shuffle(base).slice(0,Math.min(n,base.length)):base.slice();
+ batchIndex=0;batchCardIndex=0;$('batchStudy').classList.remove('hidden');
+ $('batchTitle').textContent=`${title} · ${batchItems.length} từ`;
+ setBatchMode('cards');renderBatchCard();$('batchStudy').scrollIntoView({behavior:'smooth',block:'start'});
 }
 function setBatchMode(mode){
  batchMode=mode;
@@ -411,7 +434,7 @@ function refreshBatchMatch(){
  $('batchMatchMeanings').querySelectorAll('[data-bmm]').forEach(b=>b.onclick=()=>{if(batchMatchLocked||b.disabled)return;if(batchMatchSelected===null){$('batchMatchStatus').textContent='Hãy chọn từ tiếng Anh trước.';return}const id=+b.dataset.bmm,w=$('batchMatchWords').querySelector(`[data-bmw="${batchMatchSelected}"]`);if(id===batchMatchSelected){[w,b].forEach(t=>{t.classList.remove('selected');t.classList.add('matched');t.disabled=true});batchMatchFound++;$('batchMatchScore').textContent=`${batchMatchFound}/15`;$('batchMatchStatus').className='match-status good';$('batchMatchStatus').textContent=batchMatchFound===15?'Hoàn thành 15 cặp!':'Chính xác!';batchMatchSelected=null}else{batchMatchLocked=true;w.classList.add('missed');b.classList.add('missed');$('batchMatchStatus').className='match-status bad';$('batchMatchStatus').textContent='Chưa đúng, hãy thử lại.';setTimeout(()=>{w.classList.remove('missed','selected');b.classList.remove('missed','selected');batchMatchSelected=null;batchMatchLocked=false},600)}});
  $('batchMatchStatus').className='match-status';$('batchMatchStatus').textContent='Đã tạo 15 cặp ngẫu nhiên. Bắt đầu ghép nhé.';
 }
-$('batchStartBtn').onclick=beginBatch;$('batchModeButtons').querySelectorAll('[data-batch-mode]').forEach(b=>b.onclick=()=>setBatchMode(b.dataset.batchMode));
+$('batchStartBtn').onclick=beginBatch;document.querySelectorAll('input[name="batchSelectionMode"]').forEach(r=>r.addEventListener('change',syncBatchSelectionMode));syncBatchSelectionMode();$('batchModeButtons').querySelectorAll('[data-batch-mode]').forEach(b=>b.onclick=()=>setBatchMode(b.dataset.batchMode));
 $('batchFlipBtn').onclick=batchFlipCard;$('batchPrevCard').onclick=()=>{batchCardIndex=Math.max(0,batchCardIndex-1);renderBatchCard()};$('batchNextCard').onclick=()=>{batchCardIndex=(batchCardIndex+1)%batchItems.length;renderBatchCard()};
 $('batchFillCheck').onclick=checkBatchFill;$('batchFillNext').onclick=nextBatchFill;$('batchFillHint').onclick=toggleBatchHint;$('batchFillRestart').onclick=startBatchFill;
 $('batchFillAnswer').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();if(!batchFillLocked)checkBatchFill();else nextBatchFill()}});
