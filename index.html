@@ -7,6 +7,11 @@
 :root{--bg:#f4f7fb;--card:#fff;--ink:#172033;--muted:#64748b;--line:#dce4ef;--blue:#2563eb;--green:#15803d;--red:#b91c1c}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
 header{background:#10213d;color:white;padding:20px max(18px,calc((100% - 1080px)/2))}header h1{font-size:23px;margin:0 0 4px}header p{margin:0;color:#cbd5e1}
+
+.header-inner{max-width:1080px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.header-copy{min-width:0}.admin-login-btn{background:#fff;color:#10213d;border:1px solid #cbd5e1;white-space:nowrap}.admin-login-btn:hover{background:#eaf1fb}
+@media(max-width:560px){.header-inner{align-items:flex-start;flex-direction:column}.admin-login-btn{align-self:flex-end}}
+
 main{max-width:1080px;margin:20px auto;padding:0 14px 40px;display:grid;gap:16px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:0 3px 12px #13294b08}
 h2{font-size:18px;margin:0 0 12px}.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.between{justify-content:space-between}
@@ -33,8 +38,21 @@ details summary{cursor:pointer;font-weight:750;margin:-2px 0 12px}.pill{font-siz
 </style>
 </head>
 <body>
-<header><h1>English Vocabulary Quiz</h1><p>Ôn tập theo bài 30 từ hoặc chọn ngẫu nhiên • 3 chế độ học: Chọn thẻ, Điền từ còn thiếu, Ghép cặp</p></header>
+<header><div class="header-inner"><div class="header-copy"><h1>English Vocabulary Quiz</h1><p>Ôn tập theo bài 30 từ hoặc chọn ngẫu nhiên • 3 chế độ học: Chọn thẻ, Điền từ còn thiếu, Ghép cặp</p></div><button type="button" class="admin-login-btn" id="adminToggleBtn" aria-expanded="false" aria-controls="adminUploadArea">Đăng nhập admin</button></div></header>
 <main>
+<section class="card" id="adminUploadArea" hidden>
+ <div class="row between"><h2>Quản trị — tải từ mới lên kho chung</h2><span class="hint">Yêu cầu mật khẩu admin</span></div>
+<p class="hint">Chỉ dùng để cập nhật vocabulary.json chung. Cần triển khai Worker và cấu hình mật khẩu/GitHub token ở phía máy chủ; không nhập GitHub token vào trình duyệt.</p>
+  <label class="hint">Địa chỉ Worker quản trị
+   <input id="adminWorkerUrl" type="url" placeholder="https://your-worker.workers.dev" style="display:block;width:100%;margin-top:5px">
+  </label>
+  <label class="hint" style="display:block;margin-top:10px">Mật khẩu admin
+   <input id="adminPassword" type="password" autocomplete="current-password" placeholder="Nhập mật khẩu admin" style="display:block;width:100%;margin-top:5px">
+  </label>
+  <p class="hint">Dán từ mới theo 4 cột TAB: Từ vựng · Từ loại · Phiên âm · Nghĩa tiếng Việt. Từ trùng sẽ được bỏ qua.</p>
+  <textarea id="adminUploadText" placeholder="Manage to V&#9;Cụm động từ&#9;/ˈmænɪdʒ tuː/&#9;Xoay xở, thành công làm gì"></textarea>
+  <div class="row"><button id="adminUploadBtn">Xác thực và tải lên kho chung</button><span id="adminUploadStatus" class="hint"></span></div>
+</section>
 <section class="card" id="bestScoresArea"><details open><summary>Điểm số cao nhất — mở rộng / thu gọn</summary><div class="stats"><div class="stat"><strong id="bestQuiz">0/30</strong><span class="hint">Trắc nghiệm chọn nghĩa</span></div><div class="stat"><strong id="bestMatch">0/15</strong><span class="hint">Ghép cặp từ và nghĩa</span></div><div class="stat"><strong id="bestFill">0/20</strong><span class="hint">Điền từ còn thiếu</span></div></div><p class="hint">Chỉ lưu thành tích cao nhất của từng tính năng trên thiết bị này, không cộng dồn điểm giữa các lượt.</p></details></section>
 <section class="card">
  <div class="row between"><h2>Kho từ vựng</h2><span class="pill" id="countPill">0 từ</span></div>
@@ -161,22 +179,7 @@ details summary{cursor:pointer;font-weight:750;margin:-2px 0 12px}.pill{font-siz
   </div>
  </div>
 </section>
-<section class="card" id="adminUploadArea">
- <details><summary>Quản trị — tải từ mới lên kho chung (cần mật khẩu admin)</summary>
-  <p class="hint">Chỉ dùng để cập nhật vocabulary.json chung. Cần triển khai Worker và cấu hình mật khẩu/GitHub token ở phía máy chủ; không nhập GitHub token vào trình duyệt.</p>
-  <label class="hint">Địa chỉ Worker quản trị
-   <input id="adminWorkerUrl" type="url" placeholder="https://your-worker.workers.dev" style="display:block;width:100%;margin-top:5px">
-  </label>
-  <label class="hint" style="display:block;margin-top:10px">Mật khẩu admin
-   <input id="adminPassword" type="password" autocomplete="current-password" placeholder="Nhập mật khẩu admin" style="display:block;width:100%;margin-top:5px">
-  </label>
-  <p class="hint">Dán từ mới theo 4 cột TAB: Từ vựng · Từ loại · Phiên âm · Nghĩa tiếng Việt. Từ trùng sẽ được bỏ qua.</p>
-  <textarea id="adminUploadText" placeholder="Manage to V&#9;Cụm động từ&#9;/ˈmænɪdʒ tuː/&#9;Xoay xở, thành công làm gì"></textarea>
-  <div class="row"><button id="adminUploadBtn">Xác thực và tải lên kho chung</button><span id="adminUploadStatus" class="hint"></span></div>
- </details>
-</section>
 
-<section class="card" id="matchingArea">
  <details open><summary>Trò chơi ghép cặp từ và nghĩa — mở rộng / thu gọn</summary>
  <div class="row between"><h2>Trò chơi ghép cặp từ và nghĩa</h2><span class="points-pill" id="matchPoints">Điểm lượt: 0/15</span></div>
  <p>Chọn một từ tiếng Anh ở cột trái, sau đó chọn nghĩa tiếng Việt tương ứng ở cột phải. Các cặp được xáo trộn ngẫu nhiên; mỗi từ và nghĩa chỉ xuất hiện một lần trong lượt chơi.</p>
@@ -498,6 +501,15 @@ $('quickIpa').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefaul
 $('quickMeaning').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();quickAddVocabulary()}});
 $('pasteAdd').onclick=()=>{let r=addEntries(parseText($('pasteBox').value));importedCount+=r.added;save();renderAll();$('importMsg').textContent=`Đã thêm ${r.added} từ; bỏ qua ${r.dup} từ trùng hoặc thiếu dữ liệu.`;if(r.added)$('pasteBox').value=''};
 $('docxFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{$('importMsg').textContent='Đang đọc file Word…';let xml=await readDocxDocumentXml(f);let doc=new DOMParser().parseFromString(xml,'application/xml');let trs=[...doc.getElementsByTagNameNS('*','tr')];let entries=[];for(let tr of trs){let cells=[...tr.getElementsByTagNameNS('*','tc')].map(tc=>[...tc.getElementsByTagNameNS('*','t')].map(t=>t.textContent).join('').trim());if(cells.length>=4){let vals=cells.slice(0,4);if(norm(vals[0])==='từ vựng'||norm(vals[0])==='vocabulary')continue;entries.push({word:vals[0],pos:vals[1],ipa:vals[2],meaning:vals[3]})}}let r=addEntries(entries);importedCount+=r.added;save();renderAll();$('importMsg').textContent=`${f.name}: thêm ${r.added} từ, bỏ qua ${r.dup} từ trùng/không hợp lệ.`}catch(err){$('importMsg').textContent='Không đọc được file. Hãy thử lưu lại dưới dạng .docx hoặc dán nội dung theo định dạng 4 cột.';console.error(err)}finally{e.target.value=''}};
+
+
+$('adminToggleBtn').addEventListener('click',()=>{
+ const panel=$('adminUploadArea'), opening=panel.hidden;
+ panel.hidden=!opening;
+ $('adminToggleBtn').textContent=opening?'Đóng quản trị':'Đăng nhập admin';
+ $('adminToggleBtn').setAttribute('aria-expanded',String(opening));
+ if(opening){panel.scrollIntoView({behavior:'smooth',block:'start'});setTimeout(()=>$('adminWorkerUrl').focus(),250)}
+});
 
 $('adminUploadBtn').onclick=async()=>{
  const endpoint=$('adminWorkerUrl').value.trim().replace(/\/+$/,''),password=$('adminPassword').value,entries=parseText($('adminUploadText').value);
