@@ -112,6 +112,59 @@ details summary{cursor:pointer;font-weight:750;margin:-2px 0 12px}.pill{font-siz
  </div>
  </details>
 </section>
+
+<section class="card" id="batchPracticeArea">
+ <div class="row between"><h2>Ôn tập kho từ vựng theo bài</h2><span class="pill" id="batchCountPill">0 bài</span></div>
+ <p class="hint">Kho được chia thành từng bài 30 từ theo đúng thứ tự trong vocabulary.json và thứ tự bạn thêm từ. Bài cuối có thể ít hơn 30 từ.</p>
+ <div class="row" style="margin-bottom:12px">
+  <label>Chọn bài <select id="batchSelect"></select></label>
+  <label>Số từ kiểm tra <select id="batchCount"><option value="all">Toàn bộ bài</option><option value="10">10 từ ngẫu nhiên</option><option value="15">15 từ ngẫu nhiên</option><option value="20">20 từ ngẫu nhiên</option><option value="30">30 từ ngẫu nhiên</option></select></label>
+  <button id="batchStartBtn">Bắt đầu bài</button>
+ </div>
+ <div id="batchStudy" class="hidden">
+  <div class="row between"><strong id="batchTitle">Bài 1</strong><span class="pill" id="batchProgress">0/0</span></div>
+  <div class="row" id="batchModeButtons" style="margin:12px 0;gap:8px">
+   <button data-batch-mode="cards">1. Chọn thẻ</button><button class="secondary" data-batch-mode="fill">2. Điền từ còn thiếu</button><button class="secondary" data-batch-mode="match">3. Ghép cặp từ và nghĩa</button>
+  </div>
+  <div id="batchCardsMode">
+   <div class="progress"><span id="batchCardBar"></span></div>
+   <div class="flashcard" id="batchFlashcard"><div class="hint" id="batchFlashSide">TỪ TIẾNG ANH</div><div class="flash-word" id="batchFlashWord"></div><div id="batchFlashBack" class="hidden"><div class="flash-meaning" id="batchFlashMeaning"></div><div class="hint" id="batchFlashDetails"></div></div></div>
+   <div class="row" style="margin-top:10px"><button class="secondary" id="batchFlipBtn">Lật thẻ xem nghĩa</button><button class="secondary" id="batchPrevCard">Trước</button><button id="batchNextCard">Tiếp theo</button></div>
+  </div>
+  <div id="batchFillMode" class="hidden">
+   <div class="row between"><strong>Điền từ còn thiếu</strong><span class="pill" id="batchFillScore">0/0</span></div>
+   <div class="progress"><span id="batchFillBar"></span></div><p class="hint" id="batchFillCount"></p>
+   <div class="fill-prompt" id="batchFillPrompt"></div>
+   <div class="fill-hint-box" id="batchFillHint" role="button" tabindex="0">Nhấn để hiện nghĩa tiếng Việt</div>
+   <p class="hint" id="batchFillInstruction"></p>
+   <div class="row"><input class="fill-input" id="batchFillAnswer" placeholder="Nhập từ hoặc cụm từ tiếng Anh" autocomplete="off" autocapitalize="none"><button id="batchFillCheck">Kiểm tra</button><button class="secondary" id="batchFillNext" disabled>Câu tiếp theo</button></div>
+   <div class="fill-feedback" id="batchFillFeedback">Nhập đáp án rồi nhấn Kiểm tra.</div>
+   <button class="secondary" id="batchFillRestart" style="margin-top:10px">Làm lại phần điền từ</button>
+  </div>
+  <div id="batchMatchMode" class="hidden">
+   <div class="row between"><strong>Ghép cặp 15 từ và nghĩa</strong><span class="pill" id="batchMatchScore">0/15</span></div>
+   <p class="hint">Mỗi lượt chọn ngẫu nhiên 15 cặp trong bài hiện tại. Nhấn “Làm mới 15 cặp” để lấy lượt mới.</p>
+   <div class="match-grid"><div><h3>Từ tiếng Anh</h3><div class="match-column" id="batchMatchWords"></div></div><div><h3>Nghĩa tiếng Việt</h3><div class="match-column" id="batchMatchMeanings"></div></div></div>
+   <div class="match-status" id="batchMatchStatus">Chọn một từ tiếng Anh để bắt đầu.</div>
+   <button class="secondary" id="batchMatchRefresh" style="margin-top:10px">Làm mới 15 cặp</button>
+  </div>
+ </div>
+</section>
+<section class="card" id="adminUploadArea">
+ <details><summary>Quản trị — tải từ mới lên kho chung (cần mật khẩu admin)</summary>
+  <p class="hint">Chỉ dùng để cập nhật vocabulary.json chung. Cần triển khai Worker và cấu hình mật khẩu/GitHub token ở phía máy chủ; không nhập GitHub token vào trình duyệt.</p>
+  <label class="hint">Địa chỉ Worker quản trị
+   <input id="adminWorkerUrl" type="url" placeholder="https://your-worker.workers.dev" style="display:block;width:100%;margin-top:5px">
+  </label>
+  <label class="hint" style="display:block;margin-top:10px">Mật khẩu admin
+   <input id="adminPassword" type="password" autocomplete="current-password" placeholder="Nhập mật khẩu admin" style="display:block;width:100%;margin-top:5px">
+  </label>
+  <p class="hint">Dán từ mới theo 4 cột TAB: Từ vựng · Từ loại · Phiên âm · Nghĩa tiếng Việt. Từ trùng sẽ được bỏ qua.</p>
+  <textarea id="adminUploadText" placeholder="Manage to V&#9;Cụm động từ&#9;/ˈmænɪdʒ tuː/&#9;Xoay xở, thành công làm gì"></textarea>
+  <div class="row"><button id="adminUploadBtn">Xác thực và tải lên kho chung</button><span id="adminUploadStatus" class="hint"></span></div>
+ </details>
+</section>
+
 <section class="card" id="matchingArea">
  <details open><summary>Trò chơi ghép cặp từ và nghĩa — mở rộng / thu gọn</summary>
  <div class="row between"><h2>Trò chơi ghép cặp từ và nghĩa</h2><span class="points-pill" id="matchPoints">Điểm lượt: 0/15</span></div>
@@ -119,9 +172,9 @@ details summary{cursor:pointer;font-weight:750;margin:-2px 0 12px}.pill{font-siz
  <div class="row">
   <span class="pill">15 cặp mỗi lượt</span><span class="pill" id="matchTimer">10:00</span>
   <button id="startMatchBtn">Bắt đầu ghép cặp</button>
-  <button id="resetMatchBtn" class="secondary" disabled>Lượt mới</button>
+  <button id="resetMatchBtn" class="secondary" disabled>Làm mới 15 cặp</button>
  </div>
- <p class="hint" id="matchHint">Bắt đầu để ghép 15 cặp trong 10 phút. Kho từ cần có ít nhất 15 nghĩa khác nhau.</p>
+ <p class="hint" id="matchHint">Bắt đầu để ghép 15 cặp ngẫu nhiên trong 10 phút. Nhấn “Làm mới 15 cặp” để đổi sang lượt mới.</p>
  <div id="matchGame" hidden>
   <div class="stats" style="margin-top:12px"><div class="stat"><strong id="matchProgress">0/10</strong><span class="hint">Đã ghép đúng</span></div><div class="stat"><strong id="matchErrors">0</strong><span class="hint">Lần chọn sai</span></div></div>
   <div class="match-grid"><div><h3>Từ tiếng Anh</h3><div class="match-column" id="matchWords"></div></div><div><h3>Nghĩa tiếng Việt</h3><div class="match-column" id="matchMeanings"></div></div></div>
@@ -225,7 +278,7 @@ function recordBest(mode,score){if(score>Number(bestScores[mode]||0)){bestScores
 function renderBestScores(){$('bestQuiz').textContent=`${bestScores.quiz||0}/30`;$('bestMatch').textContent=`${bestScores.match||0}/15`;$('bestFill').textContent=`${bestScores.fill||0}/20`}
 function save(){try{localStorage.setItem(STORE_KEY,JSON.stringify({vocab,importedCount,lessons}))}catch(e){alert('Không thể lưu vào trình duyệt. Hãy xuất bản sao lưu và kiểm tra dung lượng.')}} 
 function load(){try{const saved=JSON.parse(localStorage.getItem(BEST_KEY)||'null');if(saved&&typeof saved==='object')bestScores={quiz:Math.max(0,Number(saved.quiz)||0),match:Math.max(0,Number(saved.match)||0),fill:Math.max(0,Number(saved.fill)||0)}}catch(e){}renderBestScores();try{let d=JSON.parse(localStorage.getItem(STORE_KEY)||'null');if(d&&Array.isArray(d.vocab)){vocab=d.vocab.map(cleanEntry);importedCount=d.importedCount||0;lessons=Array.isArray(d.lessons)?d.lessons:[]}else vocab=INITIAL.map(cleanEntry)}catch(e){vocab=INITIAL.map(cleanEntry)} let seen=new Set();vocab=vocab.filter(x=>x.word&&x.meaning&&!seen.has(norm(x.word))&&seen.add(norm(x.word)));save();renderAll()}
-function renderAll(){$('totalCount').textContent=vocab.length;$('countPill').textContent=vocab.length+' từ';$('sourceCount').textContent=importedCount;renderVocab();renderLessons();$('startBtn').disabled=vocab.length<30;$('startMsg').textContent=vocab.length<30?'Cần tối thiểu 30 từ để làm bài 30 câu. Hiện có '+vocab.length+' từ.':''}
+function renderAll(){renderBatchOptions();$('totalCount').textContent=vocab.length;$('countPill').textContent=vocab.length+' từ';$('sourceCount').textContent=importedCount;renderVocab();renderLessons();$('startBtn').disabled=vocab.length<30;$('startMsg').textContent=vocab.length<30?'Cần tối thiểu 30 từ để làm bài 30 câu. Hiện có '+vocab.length+' từ.':''}
 function renderVocab(){let q=norm($('searchBox').value), list=vocab.filter(x=>!q||norm(x.word+' '+x.meaning+' '+x.pos).includes(q)), size=+$('pageSize').value;let pages=Math.max(1,Math.ceil(list.length/size));page=Math.min(page,pages);$('vocabBody').innerHTML=list.slice((page-1)*size,page*size).map(x=>`<tr><td>${esc(x.word)}</td><td>${esc(x.pos)}</td><td>${esc(x.ipa)}</td><td>${esc(x.meaning)}</td></tr>`).join('');$('pageInfo').textContent=`Trang ${page}/${pages} • ${list.length} từ`;$('prevPage').disabled=page<=1;$('nextPage').disabled=page>=pages}
 function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
@@ -288,6 +341,82 @@ function finishFillQuiz(timeout){
  $('startFillBtn').disabled=false;$('fillProgress').textContent='Đã hoàn thành';if(timeout)alert('Đã hết 10 phút. Bài điền từ đã kết thúc.');
 }
 
+
+// ===== Ôn tập kho từ vựng theo bài 30 từ, giữ nguyên thứ tự nguồn =====
+let batchItems=[],batchIndex=0,batchMode='cards',batchFillItems=[],batchFillIndex=0,batchFillScore=0,batchFillLocked=false,batchFillHint=false,batchFillPattern=null,batchMatchPairs=[],batchMatchSelected=null,batchMatchFound=0,batchMatchLocked=false,batchCardIndex=0;
+function renderBatchOptions(){
+ const sel=$('batchSelect'),count=Math.ceil(vocab.length/30),old=sel.value;
+ sel.innerHTML=Array.from({length:count},(_,i)=>`<option value="${i}">Bài ${i+1} · Từ ${i*30+1}-${Math.min((i+1)*30,vocab.length)}</option>`).join('');
+ $('batchCountPill').textContent=count+' bài · '+vocab.length+' từ';
+ if(count){sel.value=String(Math.min(Number(old)||0,count-1))}
+ $('batchStartBtn').disabled=!vocab.length;
+}
+function beginBatch(){
+ const group=Number($('batchSelect').value)||0,base=vocab.slice(group*30,group*30+30),n=$('batchCount').value;
+ if(!base.length)return;
+ batchItems=n==='all'?base.slice():shuffle(base).slice(0,Math.min(Number(n)||base.length,base.length));
+ batchIndex=0;batchCardIndex=0;$('batchStudy').classList.remove('hidden');$('batchTitle').textContent=`Bài ${group+1} · ${batchItems.length} từ`;setBatchMode('cards');renderBatchCard();$('batchStudy').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function setBatchMode(mode){
+ batchMode=mode;
+ ['cards','fill','match'].forEach(m=>$('batch'+({cards:'Cards',fill:'Fill',match:'Match'}[m])+'Mode').classList.toggle('hidden',mode!==m));
+ $('batchModeButtons').querySelectorAll('[data-batch-mode]').forEach(b=>b.classList.toggle('secondary',b.dataset.batchMode!==mode));
+ if(mode==='cards')renderBatchCard();if(mode==='fill')startBatchFill();if(mode==='match')refreshBatchMatch();
+}
+function renderBatchCard(){
+ if(!batchItems.length)return;const x=batchItems[batchCardIndex];
+ $('batchProgress').textContent=`${batchCardIndex+1}/${batchItems.length}`;$('batchCardBar').style.width=((batchCardIndex+1)/batchItems.length*100)+'%';
+ $('batchFlashWord').textContent=x.word;$('batchFlashMeaning').textContent=x.meaning;$('batchFlashDetails').textContent=[x.pos,x.ipa].filter(Boolean).join(' · ');
+ $('batchFlashBack').classList.add('hidden');$('batchFlashSide').textContent='TỪ TIẾNG ANH';$('batchFlipBtn').textContent='Lật thẻ xem nghĩa';
+ $('batchPrevCard').disabled=batchCardIndex===0;$('batchNextCard').textContent=batchCardIndex===batchItems.length-1?'Quay lại đầu':'Tiếp theo';
+}
+function batchFlipCard(){const shown=!$('batchFlashBack').classList.contains('hidden');$('batchFlashBack').classList.toggle('hidden',shown);$('batchFlashSide').textContent=shown?'TỪ TIẾNG ANH':'NGHĨA TIẾNG VIỆT';$('batchFlipBtn').textContent=shown?'Lật thẻ xem nghĩa':'Ẩn nghĩa';if(!shown)speakEnglishWord(batchItems[batchCardIndex]?.word)}
+function batchFillRule(word){
+ const raw=String(word||'').trim();let m=raw.match(/\s*(\+\s*[^+]*\b(?:N|V)\b[^+]*)$/i);
+ if(m)return{type:'structure',target:raw.slice(0,m.index).trim(),fixed:m[1].trim(),fixedBefore:false};
+ m=raw.match(/\s+((?:N|V)(?:\s*\/\s*(?:N|V)(?:-[A-Za-z]+)?)?)$/i);
+ if(m)return{type:'structure',target:raw.slice(0,m.index).trim(),fixed:m[1].trim(),fixedBefore:false};
+ const p=raw.split('/');if(p.length===2&&p[0].trim()&&p[1].trim())return{type:'slash',target:p[1].trim(),fixed:p[0].trim()+' / ',fixedBefore:true};
+ return{type:'normal',target:raw,fixed:'',fixedBefore:false};
+}
+function batchMasked(text){const chars=[...text],ids=chars.map((c,i)=>/[a-z]/i.test(c)?i:-1).filter(i=>i>=0),hide=shuffle(ids).slice(0,Math.max(1,Math.floor(ids.length*.35)));return chars.map((c,i)=>hide.includes(i)?'_':c).join('')}
+function startBatchFill(){batchFillItems=shuffle(batchItems.slice());batchFillIndex=0;batchFillScore=0;batchFillLocked=false;batchFillHint=false;$('batchFillAnswer').hidden=false;$('batchFillCheck').hidden=false;$('batchFillNext').textContent='Câu tiếp theo';renderBatchFill()}
+function renderBatchFill(){
+ if(!batchFillItems.length)return;const x=batchFillItems[batchFillIndex],p=batchFillPattern=batchFillRule(x.word),prompt=$('batchFillPrompt');prompt.replaceChildren();
+ if(p.fixedBefore){const s=document.createElement('span');s.className='lesson-fill-inline-suffix';s.textContent=p.fixed;prompt.append(s,document.createTextNode(' '+batchMasked(p.target)))}
+ else{prompt.append(document.createTextNode(batchMasked(p.target)));if(p.fixed){const s=document.createElement('span');s.className='lesson-fill-inline-suffix';s.textContent=' '+p.fixed;prompt.append(s)}}
+ $('batchFillCount').textContent=`Câu ${batchFillIndex+1}/${batchFillItems.length}`;$('batchFillScore').textContent=`${batchFillScore}/${batchFillItems.length}`;$('batchFillBar').style.width=(batchFillIndex/batchFillItems.length*100)+'%';
+ $('batchFillHint').textContent=batchFillHint?x.meaning:'Nhấn để hiện nghĩa tiếng Việt';$('batchFillHint').classList.toggle('revealed',batchFillHint);
+ $('batchFillInstruction').textContent=p.type==='slash'?'Phần màu xám giữ nguyên vị trí. Chỉ nhập vế còn lại.':p.type==='structure'?'Phần cấu trúc màu xám đã cho sẵn. Chỉ nhập phần còn thiếu.':'Nhập từ hoặc cụm từ tiếng Anh hoàn chỉnh.';
+ $('batchFillAnswer').value='';$('batchFillAnswer').disabled=false;$('batchFillCheck').disabled=false;$('batchFillNext').disabled=true;$('batchFillFeedback').className='fill-feedback';$('batchFillFeedback').textContent='Nhập đáp án rồi nhấn Kiểm tra.';batchFillLocked=false;$('batchFillAnswer').focus();
+}
+function checkBatchFill(){
+ if(batchFillLocked)return;const x=batchFillItems[batchFillIndex],typed=$('batchFillAnswer').value.trim();if(!typed){$('batchFillFeedback').textContent='Bạn chưa nhập đáp án.';return}
+ const p=batchFillPattern,accepted=p.type==='normal'?fillAlternatives(p.target):[p.target];
+ const normAnswer=s=>norm(String(s||'').replace(/\s*\/\s*/g,'/').replace(/[’‘]/g,"'").replace(/[.,;:!?]+$/g,''));
+ const ok=accepted.some(a=>normAnswer(a)===normAnswer(typed));batchFillLocked=true;if(ok)batchFillScore++;
+ $('batchFillScore').textContent=`${batchFillScore}/${batchFillItems.length}`;$('batchFillFeedback').className='fill-feedback '+(ok?'good':'bad');
+ $('batchFillFeedback').textContent=ok?'Chính xác!':'Chưa chính xác. Đáp án cần nhập: '+p.target;
+ $('batchFillAnswer').disabled=true;$('batchFillCheck').disabled=true;$('batchFillNext').disabled=false;$('batchFillNext').textContent=batchFillIndex===batchFillItems.length-1?'Hoàn thành':'Câu tiếp theo';
+}
+function nextBatchFill(){if(!batchFillLocked)return;if(++batchFillIndex>=batchFillItems.length){$('batchFillPrompt').textContent='Hoàn thành bài điền từ!';$('batchFillFeedback').className='fill-feedback good';$('batchFillFeedback').textContent=`Bạn trả lời đúng ${batchFillScore}/${batchFillItems.length} từ.`;$('batchFillAnswer').hidden=true;$('batchFillCheck').hidden=true;$('batchFillNext').disabled=true;return}renderBatchFill()}
+function toggleBatchHint(){batchFillHint=!batchFillHint;const x=batchFillItems[batchFillIndex];$('batchFillHint').textContent=batchFillHint?x.meaning:'Nhấn để hiện nghĩa tiếng Việt';$('batchFillHint').classList.toggle('revealed',batchFillHint)}
+function refreshBatchMatch(){
+ const seen=new Set(),pool=[];for(const x of batchItems){const k=norm(x.meaning);if(x.word&&x.meaning&&!seen.has(k)){seen.add(k);pool.push(x)}}
+ if(pool.length<15){$('batchMatchStatus').textContent=`Bài này chỉ có ${pool.length} nghĩa khác nhau; cần ít nhất 15.`;$('batchMatchWords').innerHTML='';$('batchMatchMeanings').innerHTML='';$('batchMatchScore').textContent=`0/${pool.length}`;return}
+ batchMatchPairs=shuffle(pool).slice(0,15).map((x,i)=>({...x,id:i}));batchMatchSelected=null;batchMatchFound=0;batchMatchLocked=false;
+ $('batchMatchScore').textContent='0/15';$('batchMatchWords').innerHTML=shuffle(batchMatchPairs).map(x=>`<button class="match-tile" data-bmw="${x.id}">${esc(x.word)}</button>`).join('');
+ $('batchMatchMeanings').innerHTML=shuffle(batchMatchPairs).map(x=>`<button class="match-tile" data-bmm="${x.id}">${esc(x.meaning)}</button>`).join('');
+ $('batchMatchWords').querySelectorAll('[data-bmw]').forEach(b=>b.onclick=()=>{if(batchMatchLocked||b.disabled)return;batchMatchSelected=+b.dataset.bmw;$('batchMatchWords').querySelectorAll('.match-tile').forEach(t=>t.classList.toggle('selected',+t.dataset.bmw===batchMatchSelected));const x=batchMatchPairs.find(x=>x.id===batchMatchSelected);if(x)speakEnglishWord(x.word);$('batchMatchStatus').textContent='Đã chọn từ. Hãy chọn nghĩa tương ứng.'});
+ $('batchMatchMeanings').querySelectorAll('[data-bmm]').forEach(b=>b.onclick=()=>{if(batchMatchLocked||b.disabled)return;if(batchMatchSelected===null){$('batchMatchStatus').textContent='Hãy chọn từ tiếng Anh trước.';return}const id=+b.dataset.bmm,w=$('batchMatchWords').querySelector(`[data-bmw="${batchMatchSelected}"]`);if(id===batchMatchSelected){[w,b].forEach(t=>{t.classList.remove('selected');t.classList.add('matched');t.disabled=true});batchMatchFound++;$('batchMatchScore').textContent=`${batchMatchFound}/15`;$('batchMatchStatus').className='match-status good';$('batchMatchStatus').textContent=batchMatchFound===15?'Hoàn thành 15 cặp!':'Chính xác!';batchMatchSelected=null}else{batchMatchLocked=true;w.classList.add('missed');b.classList.add('missed');$('batchMatchStatus').className='match-status bad';$('batchMatchStatus').textContent='Chưa đúng, hãy thử lại.';setTimeout(()=>{w.classList.remove('missed','selected');b.classList.remove('missed','selected');batchMatchSelected=null;batchMatchLocked=false},600)}});
+ $('batchMatchStatus').className='match-status';$('batchMatchStatus').textContent='Đã tạo 15 cặp ngẫu nhiên. Bắt đầu ghép nhé.';
+}
+$('batchStartBtn').onclick=beginBatch;$('batchModeButtons').querySelectorAll('[data-batch-mode]').forEach(b=>b.onclick=()=>setBatchMode(b.dataset.batchMode));
+$('batchFlipBtn').onclick=batchFlipCard;$('batchPrevCard').onclick=()=>{batchCardIndex=Math.max(0,batchCardIndex-1);renderBatchCard()};$('batchNextCard').onclick=()=>{batchCardIndex=(batchCardIndex+1)%batchItems.length;renderBatchCard()};
+$('batchFillCheck').onclick=checkBatchFill;$('batchFillNext').onclick=nextBatchFill;$('batchFillHint').onclick=toggleBatchHint;$('batchFillRestart').onclick=startBatchFill;
+$('batchFillAnswer').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();if(!batchFillLocked)checkBatchFill();else nextBatchFill()}});
+$('batchMatchRefresh').onclick=refreshBatchMatch;
+
 function parseText(text){return text.split(/\r?\n/).map(line=>line.trim()).filter(Boolean).map(line=>{let c=line.includes('\t')?line.split('\t'):line.split(/\s{2,}/);return {word:c[0],pos:c[1],ipa:c[2],meaning:c.slice(3).join(' ')}}).filter(x=>x.word&&x.meaning)}
 $('startBtn').onclick=startQuiz;$('submitBtn').onclick=()=>{if(confirm('Nộp bài ngay bây giờ?'))finishQuiz(false)};
 $('newQuizBtn').onclick=()=>{ $('resultArea').hidden=true;$('startArea').hidden=false;$('quizArea').hidden=true;quiz=[];answers=[];current=0;finished=false;reviewing=false;$('reviewArea').classList.add('hidden');$('startMsg').textContent='Bài cũ đã kết thúc. Bấm “Làm bài kiểm tra” để bắt đầu bài mới.';window.scrollTo({top:0,behavior:'smooth'})};
@@ -304,8 +433,8 @@ function setLessonMode(mode){
  if(mode==='fill')startLessonFill();if(mode==='match')startLessonMatch();
 }
 function startLessonFill(){lessonFillItems=shuffle(studyItems.map(x=>x.entry).filter(x=>x.word&&x.meaning));lessonFillIndex=0;lessonFillScore=0;lessonFillLocked=false;renderLessonFill()}
-function lessonFillPattern(word){const raw=String(word||'').trim();let m=raw.match(/\s*(\+\s*[^+]*\b(?:N|V)\b[^+]*)$/i);if(m)return{type:'structure',prefix:raw.slice(0,m.index).trim(),suffix:m[1].trim()};m=raw.match(/\s+((?:N|V)(?:\s*\/\s*(?:N|V)(?:-[A-Za-z]+)?)?)$/i);if(m)return{type:'structure',prefix:raw.slice(0,m.index).trim(),suffix:m[1].trim()};if(raw.includes('/')){const parts=raw.split('/');if(parts.length===2&&parts[0].trim()&&parts[1].trim()){const testLeft=Math.random()<0.5;return testLeft?{type:'slash',prefix:parts[0].trim(),suffix:' / '+parts[1].trim()}:{type:'slash',prefix:parts[1].trim(),suffix:parts[0].trim()+' / '}}}return null}
-function renderLessonFill(){if(!lessonFillItems.length){$('lessonFillPrompt').textContent='Bài học chưa có từ vựng để kiểm tra.';return}const x=lessonFillItems[lessonFillIndex],pattern=lessonFillCurrentPattern=lessonFillPattern(x.word),target=(pattern?pattern.prefix:x.word).replace(/[\s-]+/g,' '),chars=[...target];let hideable=chars.map((c,i)=>/[a-z]/i.test(c)?i:-1).filter(i=>i>=0);let hideCount=Math.max(1,Math.min(Math.max(1,Math.floor(hideable.length*.35)),hideable.length));let hidden=new Set(shuffle(hideable).slice(0,hideCount));const prompt=$('lessonFillPrompt');prompt.replaceChildren(document.createTextNode(chars.map((c,i)=>hidden.has(i)?'_':c).join('')));if(pattern){const suffix=document.createElement('span');suffix.className='lesson-fill-inline-suffix';suffix.textContent=pattern.suffix;prompt.appendChild(document.createTextNode(' '));prompt.appendChild(suffix)}$('lessonFillFixedSuffix').textContent='';$('lessonFillFixedSuffix').classList.add('hidden');$('lessonFillInstruction').textContent=pattern?(pattern.type==='slash'?'Một vế được hiển thị màu xám. Chỉ nhập vế còn lại.':'Phần cấu trúc màu xám đã được cho sẵn. Chỉ nhập phần đứng trước.'):'Nhập từ hoặc cụm từ tiếng Anh hoàn chỉnh.';$('lessonFillAnswer').placeholder=pattern?(pattern.type==='slash'?'Nhập vế còn thiếu':'Nhập phần trước cấu trúc'):'Nhập từ tiếng Anh hoàn chỉnh';$('lessonFillCount').textContent=`Câu ${lessonFillIndex+1}/${lessonFillItems.length}`;$('lessonFillScore').textContent=`${lessonFillScore}/${lessonFillItems.length}`;$('lessonFillBar').style.width=((lessonFillIndex+1)/lessonFillItems.length*100)+'%';$('lessonFillHint').textContent=lessonFillHintVisible?(x.meaning||'Chưa có nghĩa tiếng Việt'):'Nhấn để hiện nghĩa tiếng Việt';$('lessonFillHint').dataset.open=lessonFillHintVisible?'1':'0';$('lessonFillHint').setAttribute('aria-label',lessonFillHintVisible?'Nhấn để ẩn nghĩa tiếng Việt':'Nhấn để hiện nghĩa tiếng Việt');$('lessonFillHint').classList.toggle('revealed',lessonFillHintVisible);$('lessonFillAnswer').value='';$('lessonFillAnswer').disabled=false;$('lessonFillAnswer').readOnly=false;$('lessonFillCheck').disabled=false;$('lessonFillNext').disabled=true;$('lessonFillFeedback').className='fill-feedback';$('lessonFillFeedback').textContent=pattern?'Nhập phần trước cấu trúc rồi nhấn Kiểm tra.':'Nhập từ tiếng Anh hoàn chỉnh rồi nhấn Kiểm tra.';lessonFillLocked=false;requestAnimationFrame(()=>{if(!$('lessonFillAnswer').hidden){$('lessonFillAnswer').focus();$('lessonFillAnswer').select()}})}
+function lessonFillPattern(word){const raw=String(word||'').trim();let m=raw.match(/\s*(\+\s*[^+]*\b(?:N|V)\b[^+]*)$/i);if(m)return{type:'structure',prefix:raw.slice(0,m.index).trim(),suffix:m[1].trim()};m=raw.match(/\s+((?:N|V)(?:\s*\/\s*(?:N|V)(?:-[A-Za-z]+)?)?)$/i);if(m)return{type:'structure',prefix:raw.slice(0,m.index).trim(),suffix:m[1].trim()};if(raw.includes('/')){const parts=raw.split('/');if(parts.length===2&&parts[0].trim()&&parts[1].trim()){return{type:'slash',prefix:parts[1].trim(),suffix:parts[0].trim()+' / '}}}return null}
+function renderLessonFill(){if(!lessonFillItems.length){$('lessonFillPrompt').textContent='Bài học chưa có từ vựng để kiểm tra.';return}const x=lessonFillItems[lessonFillIndex],pattern=lessonFillCurrentPattern=lessonFillPattern(x.word),target=(pattern?pattern.prefix:x.word).replace(/[\s-]+/g,' '),chars=[...target];let hideable=chars.map((c,i)=>/[a-z]/i.test(c)?i:-1).filter(i=>i>=0);let hideCount=Math.max(1,Math.min(Math.max(1,Math.floor(hideable.length*.35)),hideable.length));let hidden=new Set(shuffle(hideable).slice(0,hideCount));const prompt=$('lessonFillPrompt');prompt.replaceChildren();if(pattern&&pattern.type==='slash'){const fixed=document.createElement('span');fixed.className='lesson-fill-inline-suffix';fixed.textContent=pattern.suffix;prompt.append(fixed,document.createTextNode(' '+chars.map((c,i)=>hidden.has(i)?'_':c).join('')))}else{prompt.appendChild(document.createTextNode(chars.map((c,i)=>hidden.has(i)?'_':c).join('')));if(pattern){const suffix=document.createElement('span');suffix.className='lesson-fill-inline-suffix';suffix.textContent=pattern.suffix;prompt.appendChild(document.createTextNode(' '));prompt.appendChild(suffix)}}$('lessonFillFixedSuffix').textContent='';$('lessonFillFixedSuffix').classList.add('hidden');$('lessonFillInstruction').textContent=pattern?(pattern.type==='slash'?'Một vế được hiển thị màu xám. Chỉ nhập vế còn lại.':'Phần cấu trúc màu xám đã được cho sẵn. Chỉ nhập phần đứng trước.'):'Nhập từ hoặc cụm từ tiếng Anh hoàn chỉnh.';$('lessonFillAnswer').placeholder=pattern?(pattern.type==='slash'?'Nhập vế còn thiếu':'Nhập phần trước cấu trúc'):'Nhập từ tiếng Anh hoàn chỉnh';$('lessonFillCount').textContent=`Câu ${lessonFillIndex+1}/${lessonFillItems.length}`;$('lessonFillScore').textContent=`${lessonFillScore}/${lessonFillItems.length}`;$('lessonFillBar').style.width=((lessonFillIndex+1)/lessonFillItems.length*100)+'%';$('lessonFillHint').textContent=lessonFillHintVisible?(x.meaning||'Chưa có nghĩa tiếng Việt'):'Nhấn để hiện nghĩa tiếng Việt';$('lessonFillHint').dataset.open=lessonFillHintVisible?'1':'0';$('lessonFillHint').setAttribute('aria-label',lessonFillHintVisible?'Nhấn để ẩn nghĩa tiếng Việt':'Nhấn để hiện nghĩa tiếng Việt');$('lessonFillHint').classList.toggle('revealed',lessonFillHintVisible);$('lessonFillAnswer').value='';$('lessonFillAnswer').disabled=false;$('lessonFillAnswer').readOnly=false;$('lessonFillCheck').disabled=false;$('lessonFillNext').disabled=true;$('lessonFillFeedback').className='fill-feedback';$('lessonFillFeedback').textContent=pattern?'Nhập phần trước cấu trúc rồi nhấn Kiểm tra.':'Nhập từ tiếng Anh hoàn chỉnh rồi nhấn Kiểm tra.';lessonFillLocked=false;requestAnimationFrame(()=>{if(!$('lessonFillAnswer').hidden){$('lessonFillAnswer').focus();$('lessonFillAnswer').select()}})}
 function checkLessonFill(){if(lessonFillLocked)return;const x=lessonFillItems[lessonFillIndex],answer=$('lessonFillAnswer').value.trim();if(!answer){$('lessonFillFeedback').textContent='Bạn chưa nhập đáp án.';return}lessonFillLocked=true;const pattern=lessonFillCurrentPattern,expected=pattern?pattern.prefix:x.word;const accepted=(pattern?[expected]:String(expected).split(/[\/／|]/)).map(t=>norm(t)).filter(Boolean);const ok=accepted.includes(norm(answer));if(ok)lessonFillScore++;$('lessonFillScore').textContent=`${lessonFillScore}/${lessonFillItems.length}`;$('lessonFillFeedback').className='fill-feedback '+(ok?'good':'bad');$('lessonFillFeedback').textContent=ok?'Chính xác!':'Chưa chính xác. Đáp án cần nhập: '+expected+(pattern?' '+pattern.suffix:'');$('lessonFillAnswer').readOnly=true;$('lessonFillCheck').disabled=true;$('lessonFillNext').disabled=false;$('lessonFillAnswer').focus();$('lessonFillNext').textContent=lessonFillIndex===lessonFillItems.length-1?'Hoàn thành':'Câu tiếp theo'}
 function nextLessonFill(){if(!lessonFillLocked)return;if(lessonFillIndex<lessonFillItems.length-1){lessonFillIndex++;renderLessonFill()}else{$('lessonFillPrompt').textContent='Hoàn thành bài điền từ!';$('lessonFillCount').textContent='Kết quả';$('lessonFillScore').textContent=`${lessonFillScore}/${lessonFillItems.length}`;$('lessonFillBar').style.width='100%';$('lessonFillFeedback').className='fill-feedback good';$('lessonFillFeedback').textContent=`Bạn trả lời đúng ${lessonFillScore}/${lessonFillItems.length} từ.`;$('lessonFillAnswer').hidden=true;$('lessonFillCheck').hidden=true;$('lessonFillNext').disabled=true;$('lessonFillNext').textContent='Đã hoàn thành'}}
 function toggleLessonFillHint(){const x=lessonFillItems[lessonFillIndex];if(!x)return;lessonFillHintVisible=!lessonFillHintVisible;$('lessonFillHint').dataset.open=lessonFillHintVisible?'1':'0';$('lessonFillHint').textContent=lessonFillHintVisible?(x.meaning||'Chưa có nghĩa tiếng Việt'):'Nhấn để hiện nghĩa tiếng Việt';$('lessonFillHint').setAttribute('aria-label',lessonFillHintVisible?'Nhấn để ẩn nghĩa tiếng Việt':'Nhấn để hiện nghĩa tiếng Việt');$('lessonFillHint').classList.toggle('revealed',lessonFillHintVisible)}
@@ -344,6 +473,25 @@ $('quickIpa').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefaul
 $('quickMeaning').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();quickAddVocabulary()}});
 $('pasteAdd').onclick=()=>{let r=addEntries(parseText($('pasteBox').value));importedCount+=r.added;save();renderAll();$('importMsg').textContent=`Đã thêm ${r.added} từ; bỏ qua ${r.dup} từ trùng hoặc thiếu dữ liệu.`;if(r.added)$('pasteBox').value=''};
 $('docxFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{$('importMsg').textContent='Đang đọc file Word…';let xml=await readDocxDocumentXml(f);let doc=new DOMParser().parseFromString(xml,'application/xml');let trs=[...doc.getElementsByTagNameNS('*','tr')];let entries=[];for(let tr of trs){let cells=[...tr.getElementsByTagNameNS('*','tc')].map(tc=>[...tc.getElementsByTagNameNS('*','t')].map(t=>t.textContent).join('').trim());if(cells.length>=4){let vals=cells.slice(0,4);if(norm(vals[0])==='từ vựng'||norm(vals[0])==='vocabulary')continue;entries.push({word:vals[0],pos:vals[1],ipa:vals[2],meaning:vals[3]})}}let r=addEntries(entries);importedCount+=r.added;save();renderAll();$('importMsg').textContent=`${f.name}: thêm ${r.added} từ, bỏ qua ${r.dup} từ trùng/không hợp lệ.`}catch(err){$('importMsg').textContent='Không đọc được file. Hãy thử lưu lại dưới dạng .docx hoặc dán nội dung theo định dạng 4 cột.';console.error(err)}finally{e.target.value=''}};
+
+$('adminUploadBtn').onclick=async()=>{
+ const endpoint=$('adminWorkerUrl').value.trim().replace(/\/+$/,''),password=$('adminPassword').value,entries=parseText($('adminUploadText').value);
+ const status=$('adminUploadStatus');
+ if(!endpoint||!/^https:\/\/.+/.test(endpoint)){status.textContent='Nhập URL HTTPS của Worker trước.';return}
+ if(!password){status.textContent='Vui lòng nhập mật khẩu admin.';return}
+ if(!entries.length){status.textContent='Chưa có dữ liệu hợp lệ. Cần đủ từ tiếng Anh và nghĩa tiếng Việt.';return}
+ const btn=$('adminUploadBtn');btn.disabled=true;status.textContent='Đang xác thực và cập nhật vocabulary.json…';
+ try{
+  const res=await fetch(endpoint+'/admin/upload',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password,entries})});
+  const data=await res.json().catch(()=>({}));
+  if(!res.ok||!data.ok)throw new Error(data.error||('HTTP '+res.status));
+  $('adminPassword').value='';$('adminUploadText').value='';
+  status.textContent=`Đã tải lên kho chung ${data.added||0} từ mới; bỏ qua ${data.duplicates||0} từ trùng. Đang đồng bộ về ứng dụng…`;
+  await syncSharedVocabulary();
+ }catch(e){status.textContent='Không tải được: '+(e.message||'Lỗi kết nối Worker')+'. Kiểm tra URL Worker, mật khẩu và cấu hình GitHub.'}
+ finally{btn.disabled=false}
+};
+
 async function readDocxDocumentXml(file){
  const bytes=new Uint8Array(await file.arrayBuffer()), view=new DataView(bytes.buffer);let eocd=-1;
  for(let i=bytes.length-22;i>=Math.max(0,bytes.length-65557);i--){if(view.getUint32(i,true)===0x06054b50){eocd=i;break}}
