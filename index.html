@@ -423,11 +423,12 @@ function checkBatchFill(){
  if(batchFillLocked)return;const x=batchFillItems[batchFillIndex],typed=$('batchFillAnswer').value.trim();if(!typed){$('batchFillFeedback').textContent='Bạn chưa nhập đáp án.';return}
  const p=batchFillPattern,accepted=p.type==='normal'?fillAlternatives(p.target):[p.target];
  const normAnswer=s=>norm(String(s||'').replace(/\s*\/\s*/g,'/').replace(/[’‘]/g,"'").replace(/[.,;:!?]+$/g,''));
- const ok=accepted.some(a=>normAnswer(a)===normAnswer(typed));batchFillLocked=true;if(ok)batchFillScore++;
+ const ok=accepted.some(a=>normAnswer(a)===normAnswer(typed));batchFillLocked=true;
+ // Chỉ đọc phần tiếng Anh cần luyện; không đọc cấu trúc gợi ý sau dấu + như + N, + V hoặc + N/V-ing.
+ speakEnglishWord(p.target);
+ if(ok)batchFillScore++;
  $('batchFillScore').textContent=`${batchFillScore}/${batchFillItems.length}`;$('batchFillFeedback').className='fill-feedback '+(ok?'good':'bad');
  $('batchFillFeedback').textContent=ok?'Chính xác!':'Chưa chính xác. Đáp án cần nhập: '+p.target;
- // Phát âm đáp án tiếng Anh sau mỗi lần nhấn Kiểm tra, dù trả lời đúng hay sai.
- speakEnglishWord(x.word);
  $('batchFillAnswer').readOnly=true;$('batchFillAnswer').disabled=false;$('batchFillAnswer').focus();$('batchFillCheck').disabled=true;$('batchFillNext').disabled=false;$('batchFillNext').textContent=batchFillIndex===batchFillItems.length-1?'Hoàn thành':'Câu tiếp theo';
 }
 function nextBatchFill(){if(!batchFillLocked)return;if(++batchFillIndex>=batchFillItems.length){$('batchFillPrompt').textContent='Hoàn thành bài điền từ!';$('batchFillFeedback').className='fill-feedback good';$('batchFillFeedback').textContent=`Bạn trả lời đúng ${batchFillScore}/${batchFillItems.length} từ.`;$('batchFillAnswer').hidden=true;$('batchFillCheck').hidden=true;$('batchFillNext').disabled=true;return}renderBatchFill()}
