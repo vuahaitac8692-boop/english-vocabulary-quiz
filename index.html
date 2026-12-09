@@ -251,7 +251,10 @@ const $=id=>document.getElementById(id);
 let speechOfflineWarningShown=false;
 window.addEventListener('online',()=>{speechOfflineWarningShown=false;});
 function speakEnglishWord(word){
- const text=String(word||'').trim();
+ const raw=String(word||'').trim();
+ // Bỏ phần chú thích ngữ pháp bắt đầu bằng dấu + (ví dụ: + N, + V, + N/V-ing).
+ // Áp dụng chung cho thẻ từ, ghép cặp và điền từ để chỉ đọc cụm tiếng Anh cần học.
+ const text=raw.replace(/\s+\+\s*(?=[NV]\b)[\s\S]*$/i,'').trim();
  if(!text)return;
  // Gọi phát âm đồng bộ ngay trong thao tác click để trình duyệt không chặn autoplay.
  if(!('speechSynthesis' in window)||!('SpeechSynthesisUtterance' in window)){
