@@ -250,38 +250,31 @@ const $=id=>document.getElementById(id);
 // Phát âm từ tiếng Anh khi có kết nối Internet; cảnh báo một lần trong mỗi đợt mất mạng.
 let speechOfflineWarningShown=false;
 window.addEventListener('online',()=>{speechOfflineWarningShown=false;});
-async function speakEnglishWord(word){
+function speakEnglishWord(word){
  const text=String(word||'').trim();
  if(!text)return;
- let hasInternet=navigator.onLine;
- if(hasInternet){
-  const controller=new AbortController();
-  const timeout=setTimeout(()=>controller.abort(),2500);
-  try{
-   // Kiểm tra kết nối thực tế, không chỉ dựa vào trạng thái Wi-Fi của trình duyệt.
-   await fetch('https://www.gstatic.com/generate_204?ts='+Date.now(),{mode:'no-cors',cache:'no-store',signal:controller.signal});
-   hasInternet=true;
-   speechOfflineWarningShown=false;
-  }catch(e){hasInternet=false;}
-  finally{clearTimeout(timeout);}
- }
- if(!hasInternet){
-  if(!speechOfflineWarningShown){
-   alert('Không có kết nối Internet nên ứng dụng chưa thể phát âm từ tiếng Anh. Khi có Internet trở lại, ứng dụng sẽ tự thử lại ở lần chọn từ tiếp theo.');
-   speechOfflineWarningShown=true;
-  }
+ // Gọi phát âm đồng bộ ngay trong thao tác click để trình duyệt không chặn autoplay.
+ if(!('speechSynthesis' in window)||!('SpeechSynthesisUtterance' in window)){
+  if(!speechOfflineWarningShown){alert('Trình duyệt này chưa hỗ trợ phát âm tự động. Hãy dùng Chrome, Edge hoặc Safari phiên bản mới.');speechOfflineWarningShown=true;}
   return;
  }
- if(!('speechSynthesis' in window)||!('SpeechSynthesisUtterance' in window))return;
- window.speechSynthesis.cancel();
- const utterance=new SpeechSynthesisUtterance(text);
- utterance.lang='en-US';
- utterance.rate=0.9;
- const voices=window.speechSynthesis.getVoices();
- const englishVoice=voices.find(v=>/^en-US$/i.test(v.lang))||voices.find(v=>/^en(-|$)/i.test(v.lang));
- if(englishVoice)utterance.voice=englishVoice;
- window.speechSynthesis.speak(utterance);
+ if(navigator.onLine===false){
+  if(!speechOfflineWarningShown){alert('Thiết bị đang ngoại tuyến nên chưa thể phát âm. Khi có Internet, hãy nhấn lại vào từ tiếng Anh.');speechOfflineWarningShown=true;}
+  return;
+ }
+ speechOfflineWarningShown=false;
+ try{
+  window.speechSynthesis.cancel();
+  const utterance=new SpeechSynthesisUtterance(text);
+  utterance.lang='en-US';
+  utterance.rate=0.9;
+  const voices=window.speechSynthesis.getVoices();
+  const englishVoice=voices.find(v=>/^en-US$/i.test(v.lang))||voices.find(v=>/^en(-|$)/i.test(v.lang));
+  if(englishVoice)utterance.voice=englishVoice;
+  window.speechSynthesis.speak(utterance);
+ }catch(e){console.warn('Không thể phát âm:',e);}
 }
+
 function norm(s){return (s||'').normalize('NFKC').trim().replace(/\s+/g,' ').toLocaleLowerCase('vi')}
 function cleanEntry(x){return {word:String(x.word||x.tuVung||'').trim(),pos:String(x.pos||x.tuLoai||'').trim(),ipa:String(x.ipa||x.phienAm||'').trim(),meaning:String(x.meaning||x.nghiaTiengViet||'').trim(),ngayThem:String(x.ngayThem||x.dateAdded||'').slice(0,10)}}
 function localDateKey(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
