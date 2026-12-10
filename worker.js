@@ -22,20 +22,29 @@ export default {
  async fetch(request, env) {
   if (request.method === "OPTIONS") return new Response(null,{headers:cors});
   const url = new URL(request.url);
-  if (url.pathname !== "/admin/upload" || request.method !== "POST") return json({ok:false,error:"Not found"},404);
+  if (!(["/admin/upload","/admin/list"].includes(url.pathname)) || request.method !== "POST") return json({ok:false,error:"Not found"},404);
   let body;
   try { body = await request.json(); } catch { return json({ok:false,error:"JSON không hợp lệ"},400); }
   if (!env.ADMIN_PASSWORD || body.password !== env.ADMIN_PASSWORD) return json({ok:false,error:"Mật khẩu admin không đúng"},401);
   if (!env.GITHUB_TOKEN || !env.GITHUB_OWNER || !env.GITHUB_REPO) return json({ok:false,error:"Worker chưa cấu hình GitHub Token/Owner/Repo"},500);
+  const branch=env.GITHUB_BRANCH||"main", path=env.GITHUB_PATH||"vocabulary.json";
+  const api=`https://api.github.com/repos/${env.GITHUB_OWNER}/${env.GITHUB_REPO}/contents/${path}`;
+  const headers={"Authorization":`Bearer ${env.GITHUB_TOKEN}`,"Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28","User-Agent":"English-Vocabulary-Quiz-Admin"};
+  if(url.pathname==="/admin/list"){
+   try{
+    const get=await fetch(`${api}?ref=${encodeURIComponent(branch)}`,{headers});
+    if(!get.ok)throw new Error(`GitHub đọc file thất bại (${get.status})`);
+    const file=await get.json(), current=JSON.parse(b64DecodeUnicode(file.content));
+    const list=Array.isArray(current)?current:(Array.isArray(current.vocab)?current.vocab:[]);
+    return json({ok:true,vocab:list});
+   }catch(e){return json({ok:false,error:e.message||"Không thể đọc kho từ vựng"},502);}
+  }
   if (!Array.isArray(body.entries) || !body.entries.length || body.entries.length > 1000) return json({ok:false,error:"Danh sách phải có từ 1 đến 1000 từ"},400);
   const clean = body.entries.map(x=>({
    word:String(x.word||x.tuVung||"").trim(), pos:String(x.pos||x.tuLoai||"").trim(),
    ipa:String(x.ipa||x.phienAm||"").trim(), meaning:String(x.meaning||x.nghiaTiengViet||"").trim()
   })).filter(x=>x.word&&x.meaning);
   if (!clean.length) return json({ok:false,error:"Không có dòng hợp lệ"},400);
-  const branch=env.GITHUB_BRANCH||"main", path=env.GITHUB_PATH||"vocabulary.json";
-  const api=`https://api.github.com/repos/${env.GITHUB_OWNER}/${env.GITHUB_REPO}/contents/${path}`;
-  const headers={"Authorization":`Bearer ${env.GITHUB_TOKEN}`,"Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28","User-Agent":"English-Vocabulary-Quiz-Admin"};
   try {
    const get=await fetch(`${api}?ref=${encodeURIComponent(branch)}`,{headers});
    if(!get.ok) throw new Error(`GitHub đọc file thất bại (${get.status})`);

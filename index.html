@@ -10,6 +10,7 @@ header{background:#10213d;color:white;padding:20px max(18px,calc((100% - 1080px)
 
 .header-inner{max-width:1080px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px}
 .header-copy{min-width:0}.admin-login-btn{background:#fff;color:#10213d;border:1px solid #cbd5e1;white-space:nowrap}.admin-login-btn:hover{background:#eaf1fb}
+#adminWorkspace[hidden]{display:none!important}.admin-tools{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin:14px 0}.admin-tools input{flex:1;min-width:220px}.admin-table-wrap{max-height:520px;overflow:auto;border:1px solid var(--line);border-radius:10px}.admin-table-wrap table{min-width:720px}.admin-count{font-size:13px;color:var(--muted)}
 @media(max-width:560px){.header-inner{align-items:flex-start;flex-direction:column}.admin-login-btn{align-self:flex-end}}
 
 main{max-width:1080px;margin:20px auto;padding:0 14px 40px;display:grid;gap:16px}
@@ -49,6 +50,13 @@ details summary{cursor:pointer;font-weight:750;margin:-2px 0 12px}.pill{font-siz
   <label class="hint" style="display:block;margin-top:10px">Mật khẩu admin
    <input id="adminPassword" type="password" autocomplete="current-password" placeholder="Nhập mật khẩu admin" style="display:block;width:100%;margin-top:5px">
   </label>
+  <div class="row" style="margin-top:10px"><button type="button" id="adminLoginBtn">Đăng nhập và xem kho từ vựng</button><button type="button" class="secondary" id="adminLogoutBtn" hidden>Đăng xuất</button><span id="adminLoginStatus" class="hint" role="status"></span></div>
+  <section id="adminWorkspace" hidden style="margin-top:18px">
+   <div class="row between"><h3 style="margin:0">Kho từ vựng chung</h3><span class="pill" id="adminVocabCount">0 từ</span></div>
+   <div class="admin-tools"><input id="adminVocabSearch" type="search" placeholder="Tìm từ tiếng Anh hoặc nghĩa tiếng Việt…" autocomplete="off"><button type="button" class="secondary" id="adminRefreshVocab">Làm mới danh sách</button></div>
+   <div class="admin-table-wrap"><table><thead><tr><th>#</th><th>Từ vựng</th><th>Từ loại</th><th>Phiên âm</th><th>Nghĩa tiếng Việt</th></tr></thead><tbody id="adminVocabRows"><tr><td colspan="5" class="hint">Đang tải…</td></tr></tbody></table></div>
+   <p class="admin-count" id="adminSearchCount"></p>
+  </section>
   <p class="hint">Dán từ mới theo 4 cột TAB: Từ vựng · Từ loại · Phiên âm · Nghĩa tiếng Việt. Từ trùng sẽ được bỏ qua.</p>
   <textarea id="adminUploadText" placeholder="Manage to V&#9;Cụm động từ&#9;/ˈmænɪdʒ tuː/&#9;Xoay xở, thành công làm gì"></textarea>
   <div class="row"><button id="adminUploadBtn">Xác thực và tải lên kho chung</button><span id="adminUploadStatus" class="hint"></span></div>
@@ -525,9 +533,42 @@ $('adminUploadBtn').onclick=async()=>{
   $('adminPassword').value='';$('adminUploadText').value='';
   status.textContent=`Đã tải lên kho chung ${data.added||0} từ mới; bỏ qua ${data.duplicates||0} từ trùng. Đang đồng bộ về ứng dụng…`;
   await syncSharedVocabulary();
+  if(!$('adminWorkspace').hidden) await loadAdminVocabulary();
  }catch(e){status.textContent='Không tải được: '+(e.message||'Lỗi kết nối Worker')+'. Kiểm tra URL Worker, mật khẩu và cấu hình GitHub.'}
  finally{btn.disabled=false}
 };
+
+let adminVocabulary=[];
+function renderAdminVocabulary(){
+ const q=norm($('adminVocabSearch').value||'');
+ const filtered=adminVocabulary.filter(x=>norm(x.word).includes(q)||norm(x.meaning).includes(q));
+ $('adminVocabCount').textContent=`${adminVocabulary.length} từ`;
+ $('adminSearchCount').textContent=q?`Tìm thấy ${filtered.length}/${adminVocabulary.length} từ phù hợp.`:`Đang hiển thị ${filtered.length} từ trong kho chung.`;
+ const body=$('adminVocabRows');
+ if(!filtered.length){body.innerHTML='<tr><td colspan="5" class="hint">Không tìm thấy từ phù hợp.</td></tr>';return;}
+ body.innerHTML=filtered.map((x,i)=>`<tr><td>${i+1}</td><td><strong>${escapeHtml(x.word||'')}</strong></td><td>${escapeHtml(x.pos||'')}</td><td>${escapeHtml(x.ipa||'')}</td><td>${escapeHtml(x.meaning||'')}</td></tr>`).join('');
+}
+function escapeHtml(value){return String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
+async function adminRequest(path,extra={}){
+ const endpoint=$('adminWorkerUrl').value.trim().replace(/\/+$/,'');
+ const password=$('adminPassword').value;
+ if(!endpoint||!/^https:\/\/.+/.test(endpoint))throw new Error('Nhập URL HTTPS của Worker trước.');
+ if(!password)throw new Error('Vui lòng nhập mật khẩu admin.');
+ const res=await fetch(endpoint+path,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password,...extra})});
+ const data=await res.json().catch(()=>({}));
+ if(!res.ok||!data.ok)throw new Error(data.error||('HTTP '+res.status));
+ return data;
+}
+async function loadAdminVocabulary(){
+ const status=$('adminLoginStatus');$('adminRefreshVocab').disabled=true;status.textContent='Đang tải kho từ vựng từ GitHub…';
+ try{const data=await adminRequest('/admin/list');adminVocabulary=Array.isArray(data.vocab)?data.vocab:[];$('adminWorkspace').hidden=false;$('adminLogoutBtn').hidden=false;renderAdminVocabulary();status.textContent='Đăng nhập thành công. Đã tải kho từ vựng chung.';status.style.color='#15803d';}
+ catch(e){status.textContent='Không thể đăng nhập: '+e.message;status.style.color='#b91c1c';$('adminWorkspace').hidden=true;}
+ finally{$('adminRefreshVocab').disabled=false;}
+}
+$('adminLoginBtn').addEventListener('click',loadAdminVocabulary);
+$('adminRefreshVocab').addEventListener('click',loadAdminVocabulary);
+$('adminVocabSearch').addEventListener('input',renderAdminVocabulary);
+$('adminLogoutBtn').addEventListener('click',()=>{adminVocabulary=[];$('adminPassword').value='';$('adminVocabSearch').value='';$('adminWorkspace').hidden=true;$('adminLogoutBtn').hidden=true;$('adminLoginStatus').textContent='Đã đăng xuất.';});
 
 async function readDocxDocumentXml(file){
  const bytes=new Uint8Array(await file.arrayBuffer()), view=new DataView(bytes.buffer);let eocd=-1;
