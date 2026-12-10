@@ -3721,8 +3721,56 @@
       "pos": "Danh từ",
       "ipa": "/ˈnek.ləs/",
       "meaning": "Vòng cổ"
+    },
+    {
+      "word": "Raise funds",
+      "pos": "Cụm động từ",
+      "ipa": "/reɪz fʌndz/",
+      "meaning": "Gây quỹ"
+    },
+    {
+      "word": "Day off",
+      "pos": "Cụm danh từ",
+      "ipa": "/deɪ ɒf/",
+      "meaning": "Ngày nghỉ"
+    },
+    {
+      "word": "Troubleshooting team",
+      "pos": "Cụm danh từ",
+      "ipa": "/ˈtrʌb.əlˌʃuː.tɪŋ tiːm/",
+      "meaning": "Đội xử lý sự cố"
+    },
+    {
+      "word": "Traffic congestion",
+      "pos": "Cụm danh từ",
+      "ipa": "/ˈtræf.ɪk kənˌdʒes.tʃən/",
+      "meaning": "Tắc nghẽn giao thông, kẹt xe"
+    },
+    {
+      "word": "Resign",
+      "pos": "Động từ",
+      "ipa": "/rɪˈzaɪn/",
+      "meaning": "Từ chức"
+    },
+    {
+      "word": "Revenue",
+      "pos": "Danh từ",
+      "ipa": "/ˈrev.ə.nuː/",
+      "meaning": "Doanh thu"
+    },
+    {
+      "word": "Financial crisis",
+      "pos": "Cụm danh từ",
+      "ipa": "/faɪˈnæn.ʃəl ˈkraɪ.sɪs/",
+      "meaning": "Khủng hoảng tài chính"
+    },
+    {
+      "word": "Revive",
+      "pos": "Động từ",
+      "ipa": "/rɪˈvaɪv/",
+      "meaning": "Vực dậy, hồi sinh"
     }
   ],
   "dupeCount": 57,
-  "updatedAt": "2026-12-08T04:07:30.351Z"
+  "updatedAt": "2026-12-10T01:56:59.115Z"
 }
