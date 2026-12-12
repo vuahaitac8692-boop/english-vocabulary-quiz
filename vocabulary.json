@@ -3769,8 +3769,50 @@
       "pos": "Động từ",
       "ipa": "/rɪˈvaɪv/",
       "meaning": "Vực dậy, hồi sinh"
+    },
+    {
+      "word": "Once in a while",
+      "pos": "Cụm trạng từ",
+      "ipa": "/wʌns ɪn ə waɪl/",
+      "meaning": "Thỉnh thoảng, đôi khi"
+    },
+    {
+      "word": "Approximately",
+      "pos": "Trạng từ",
+      "ipa": "/əˈprɑːk.sɪ.mət.li/",
+      "meaning": "Xấp xỉ, khoảng"
+    },
+    {
+      "word": "Unfortunately",
+      "pos": "Trạng từ",
+      "ipa": "/ʌnˈfɔːr.tʃən.ət.li/",
+      "meaning": "Thật không may, đáng tiếc"
+    },
+    {
+      "word": "Commercial broadcast",
+      "pos": "Cụm danh từ",
+      "ipa": "/kəˈmɜːr.ʃəl ˈbrɔːd.kæst/",
+      "meaning": "Bản tin, chương trình quảng cáo thương mại"
+    },
+    {
+      "word": "Free of charge",
+      "pos": "Cụm tính từ / Cụm trạng từ",
+      "ipa": "/friː ʌv tʃɑːrdʒ/",
+      "meaning": "Miễn phí"
+    },
+    {
+      "word": "Trial period",
+      "pos": "Cụm danh từ",
+      "ipa": "/ˈtraɪ.əl ˈpɪr.i.əd/",
+      "meaning": "Thời gian dùng thử"
+    },
+    {
+      "word": "Checking account",
+      "pos": "Cụm danh từ",
+      "ipa": "/ˈtʃek.ɪŋ əˈkaʊnt/",
+      "meaning": "Tài khoản thanh toán"
     }
   ],
   "dupeCount": 57,
-  "updatedAt": "2026-12-10T01:56:59.115Z"
+  "updatedAt": "2026-12-12T08:17:40.453Z"
 }
