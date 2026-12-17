@@ -3811,8 +3811,146 @@
       "pos": "Cụm danh từ",
       "ipa": "/ˈtʃek.ɪŋ əˈkaʊnt/",
       "meaning": "Tài khoản thanh toán"
+    },
+    {
+      "word": "Spacious",
+      "pos": "Tính từ",
+      "ipa": "/ˈspeɪ.ʃəs/",
+      "meaning": "Rộng rãi"
+    },
+    {
+      "word": "Properly",
+      "pos": "Trạng từ",
+      "ipa": "/ˈprɑː.pər.li/",
+      "meaning": "Đúng cách, thích đáng"
+    },
+    {
+      "word": "Creative",
+      "pos": "Tính từ",
+      "ipa": "/kriˈeɪ.tɪv/",
+      "meaning": "Sáng tạo"
+    },
+    {
+      "word": "Necessary",
+      "pos": "Tính từ",
+      "ipa": "/ˈnes.ə.ser.i/",
+      "meaning": "Cần thiết"
+    },
+    {
+      "word": "Necessitate",
+      "pos": "Động từ",
+      "ipa": "/nəˈses.ə.teɪt/",
+      "meaning": "Đòi hỏi, yêu cầu phải có"
+    },
+    {
+      "word": "Considerable",
+      "pos": "Tính từ",
+      "ipa": "/kənˈsɪd.ər.ə.bəl/",
+      "meaning": "Đáng kể, lớn lao"
+    },
+    {
+      "word": "Considerably",
+      "pos": "Trạng từ",
+      "ipa": "/kənˈsɪd.ər.ə.bli/",
+      "meaning": "Một cách đáng kể"
+    },
+    {
+      "word": "Specifically",
+      "pos": "Trạng từ",
+      "ipa": "/spəˈsɪf.ɪ.kli/",
+      "meaning": "Cụ thể, rõ ràng"
+    },
+    {
+      "word": "Economical",
+      "pos": "Tính từ",
+      "ipa": "/ˌiː.kəˈnɑː.mɪ.kəl/",
+      "meaning": "Tiết kiệm, kinh tế"
+    },
+    {
+      "word": "Reputation",
+      "pos": "Danh từ",
+      "ipa": "/ˌrep.jəˈteɪ.ʃən/",
+      "meaning": "Danh tiếng, uy tín"
+    },
+    {
+      "word": "Prompt",
+      "pos": "Tính từ",
+      "ipa": "/prɑːmpt/",
+      "meaning": "Nhanh chóng, kịp thời"
+    },
+    {
+      "word": "Essential",
+      "pos": "Tính từ",
+      "ipa": "/ɪˈsen.ʃəl/",
+      "meaning": "Thiết yếu, cần thiết"
+    },
+    {
+      "word": "Be subject to",
+      "pos": "Cụm tính từ",
+      "ipa": "/biː ˈsʌbdʒɪkt tuː/",
+      "meaning": "Chịu ảnh hưởng, chịu sự chi phối"
+    },
+    {
+      "word": "Be equivalent to",
+      "pos": "Cụm tính từ",
+      "ipa": "/biː ɪˈkwɪvələnt tuː/",
+      "meaning": "Tương đương với"
+    },
+    {
+      "word": "Be aware of",
+      "pos": "Cụm tính từ",
+      "ipa": "/biː əˈwer əv/",
+      "meaning": "Nhận thức được, ý thức được"
+    },
+    {
+      "word": "Be fond of",
+      "pos": "Cụm tính từ",
+      "ipa": "/biː fɑːnd əv/",
+      "meaning": "Ưa thích"
+    },
+    {
+      "word": "Be similar to",
+      "pos": "Cụm tính từ",
+      "ipa": "/biː ˈsɪmələr tuː/",
+      "meaning": "Tương tự như"
+    },
+    {
+      "word": "Be suitable for",
+      "pos": "Cụm tính từ",
+      "ipa": "/biː ˈsuːtəbəl fɔːr/",
+      "meaning": "Phù hợp với"
+    },
+    {
+      "word": "Be famous for",
+      "pos": "Cụm tính từ",
+      "ipa": "/biː ˈfeɪməs fɔːr/",
+      "meaning": "Nổi tiếng về"
+    },
+    {
+      "word": "Be responsible for",
+      "pos": "Cụm tính từ",
+      "ipa": "/biː rɪˈspɑːnsəbəl fɔːr/",
+      "meaning": "Chịu trách nhiệm về"
+    },
+    {
+      "word": "Be capable of",
+      "pos": "Cụm tính từ",
+      "ipa": "/biː ˈkeɪpəbəl əv/",
+      "meaning": "Có khả năng"
+    },
+    {
+      "word": "Be exempt from",
+      "pos": "Cụm tính từ",
+      "ipa": "/biː ɪɡˈzempt frəm/",
+      "meaning": "Được miễn trừ"
+    },
+    {
+      "word": "Be beneficial to",
+      "pos": "Cụm tính từ",
+      "ipa": "/biː ˌbenɪˈfɪʃəl tuː/",
+      "meaning": "Có lợi cho"
     }
   ],
   "dupeCount": 57,
-  "updatedAt": "2026-12-12T08:17:40.453Z"
+  "updatedAt": "2026-12-17T00:09:08.549Z"
 }
