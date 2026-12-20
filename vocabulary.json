@@ -3949,8 +3949,158 @@
       "pos": "Cụm tính từ",
       "ipa": "/biː ˌbenɪˈfɪʃəl tuː/",
       "meaning": "Có lợi cho"
+    },
+    {
+      "word": "Basket",
+      "pos": "Danh từ",
+      "ipa": "/ˈbæs.kɪt/",
+      "meaning": "Giỏ, rổ"
+    },
+    {
+      "word": "Shelf",
+      "pos": "Danh từ",
+      "ipa": "/ʃelf/",
+      "meaning": "Kệ, giá"
+    },
+    {
+      "word": "Under construction",
+      "pos": "Cụm giới từ",
+      "ipa": "/ˈʌn.dər kənˈstrʌk.ʃən/",
+      "meaning": "Đang thi công, đang xây dựng"
+    },
+    {
+      "word": "In a line / In a row",
+      "pos": "Cụm giới từ",
+      "ipa": "/ɪn ə laɪn/ / /ɪn ə roʊ/",
+      "meaning": "Xếp thành hàng, theo hàng"
+    },
+    {
+      "word": "On display",
+      "pos": "Cụm giới từ",
+      "ipa": "/ɑːn dɪˈspleɪ/",
+      "meaning": "Đang được trưng bày"
+    },
+    {
+      "word": "Be stocked with",
+      "pos": "Cụm động từ",
+      "ipa": "/bi stɑːkt wɪð/",
+      "meaning": "Được dự trữ, cung cấp đầy đủ (hàng hóa...)"
+    },
+    {
+      "word": "Be occupied",
+      "pos": "Cụm động từ",
+      "ipa": "/bi ˈɑː.kjə.paɪd/",
+      "meaning": "Đang được sử dụng"
+    },
+    {
+      "word": "Be piled up",
+      "pos": "Cụm động từ",
+      "ipa": "/bi paɪld ʌp/",
+      "meaning": "Được chất đống, chồng chất"
+    },
+    {
+      "word": "Be stacked up",
+      "pos": "Cụm động từ",
+      "ipa": "/bi stækt ʌp/",
+      "meaning": "Được xếp chồng lên nhau"
+    },
+    {
+      "word": "Label",
+      "pos": "Động từ / Danh từ",
+      "ipa": "/ˈleɪ.bəl/",
+      "meaning": "Dán nhãn / nhãn dán"
+    },
+    {
+      "word": "Attach",
+      "pos": "Động từ",
+      "ipa": "/əˈtætʃ/",
+      "meaning": "Gắn vào, đính kèm"
+    },
+    {
+      "word": "Be lined with",
+      "pos": "Cụm động từ",
+      "ipa": "/bi laɪnd wɪð/",
+      "meaning": "Được xếp dọc, viền dọc theo"
+    },
+    {
+      "word": "Be covered with",
+      "pos": "Cụm động từ",
+      "ipa": "/bi ˈkʌv.ərd wɪð/",
+      "meaning": "Được phủ đầy bởi"
+    },
+    {
+      "word": "Be arranged / Be placed",
+      "pos": "Cụm động từ",
+      "ipa": "/bi əˈreɪndʒd/ / /bi pleɪst/",
+      "meaning": "Được sắp xếp / được đặt"
+    },
+    {
+      "word": "Drawer",
+      "pos": "Danh từ",
+      "ipa": "/drɔːr/",
+      "meaning": "Ngăn kéo"
+    },
+    {
+      "word": "Potted plant",
+      "pos": "Cụm danh từ",
+      "ipa": "/ˈpɑː.tɪd plænt/",
+      "meaning": "Cây trồng trong chậu"
+    },
+    {
+      "word": "Bench",
+      "pos": "Danh từ",
+      "ipa": "/bentʃ/",
+      "meaning": "Ghế dài"
+    },
+    {
+      "word": "Pave",
+      "pos": "Động từ",
+      "ipa": "/peɪv/",
+      "meaning": "Lát đường, rải nhựa đường"
+    },
+    {
+      "word": "Sail",
+      "pos": "Động từ",
+      "ipa": "/seɪl/",
+      "meaning": "Lướt buồm, đi thuyền trên mặt nước"
+    },
+    {
+      "word": "Dock",
+      "pos": "Danh từ",
+      "ipa": "/dɑːk/",
+      "meaning": "Bến tàu, cầu tàu"
+    },
+    {
+      "word": "Lean against",
+      "pos": "Cụm động từ",
+      "ipa": "/liːn əˈɡenst/",
+      "meaning": "Dựa vào, tựa vào"
+    },
+    {
+      "word": "Remodel",
+      "pos": "Động từ",
+      "ipa": "/ˌriːˈmɑː.dəl/",
+      "meaning": "Sửa sang lại, cải tạo lại"
+    },
+    {
+      "word": "Ceiling",
+      "pos": "Danh từ",
+      "ipa": "/ˈsiː.lɪŋ/",
+      "meaning": "Trần nhà"
+    },
+    {
+      "word": "Tray",
+      "pos": "Danh từ",
+      "ipa": "/treɪ/",
+      "meaning": "Cái khay"
+    },
+    {
+      "word": "Kitchen sink",
+      "pos": "Cụm danh từ",
+      "ipa": "/ˈkɪtʃ.ən sɪŋk/",
+      "meaning": "Bồn rửa chén/bát"
     }
   ],
   "dupeCount": 57,
-  "updatedAt": "2026-12-17T00:09:08.549Z"
+  "updatedAt": "2026-12-20T13:51:39.986Z"
 }
