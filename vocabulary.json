@@ -4099,8 +4099,104 @@
       "pos": "Cụm danh từ",
       "ipa": "/ˈkɪtʃ.ən sɪŋk/",
       "meaning": "Bồn rửa chén/bát"
+    },
+    {
+      "word": "Catchy",
+      "pos": "Tính từ",
+      "ipa": "/ˈkætʃ.i/",
+      "meaning": "Bắt tai, dễ nhớ, cuốn hút"
+    },
+    {
+      "word": "Challenging",
+      "pos": "Tính từ",
+      "ipa": "/ˈtʃæl.ən.dʒɪŋ/",
+      "meaning": "Đầy thử thách"
+    },
+    {
+      "word": "Rewarding",
+      "pos": "Tính từ",
+      "ipa": "/rɪˈwɔːr.dɪŋ/",
+      "meaning": "Bổ ích, đáng làm, mang lại nhiều ý nghĩa"
+    },
+    {
+      "word": "Limited",
+      "pos": "Tính từ",
+      "ipa": "/ˈlɪm.ɪ.tɪd/",
+      "meaning": "Có giới hạn, hạn chế"
+    },
+    {
+      "word": "Demanding",
+      "pos": "Tính từ",
+      "ipa": "/dɪˈmæn.dɪŋ/",
+      "meaning": "Khắt khe, đòi hỏi cao"
+    },
+    {
+      "word": "Reserved",
+      "pos": "Tính từ",
+      "ipa": "/rɪˈzɜːrvd/",
+      "meaning": "Đã được đặt trước, dành riêng"
+    },
+    {
+      "word": "Outstanding debts",
+      "pos": "Cụm danh từ",
+      "ipa": "/aʊtˈstæn.dɪŋ dets/",
+      "meaning": "Các khoản nợ chưa thanh toán, tồn đọng"
+    },
+    {
+      "word": "Revised",
+      "pos": "Tính từ",
+      "ipa": "/rɪˈvaɪzd/",
+      "meaning": "Đã được chỉnh sửa, cập nhật"
+    },
+    {
+      "word": "Leading",
+      "pos": "Tính từ",
+      "ipa": "/ˈliː.dɪŋ/",
+      "meaning": "Hàng đầu, dẫn đầu"
+    },
+    {
+      "word": "Remaining",
+      "pos": "Tính từ",
+      "ipa": "/rɪˈmeɪ.nɪŋ/",
+      "meaning": "Còn lại"
+    },
+    {
+      "word": "Customized",
+      "pos": "Tính từ",
+      "ipa": "/ˈkʌs.tə.maɪzd/",
+      "meaning": "Được tùy chỉnh, làm theo yêu cầu riêng"
+    },
+    {
+      "word": "Bank loan",
+      "pos": "Cụm danh từ",
+      "ipa": "/bæŋk loʊn/",
+      "meaning": "Khoản vay ngân hàng"
+    },
+    {
+      "word": "Pay raise",
+      "pos": "Cụm danh từ",
+      "ipa": "/ˈpeɪ reɪz/",
+      "meaning": "Đợt tăng lương"
+    },
+    {
+      "word": "Flexible",
+      "pos": "Tính từ",
+      "ipa": "/ˈflek.sə.bəl/",
+      "meaning": "Linh hoạt"
+    },
+    {
+      "word": "Unwind",
+      "pos": "Động từ",
+      "ipa": "/ˌʌnˈwaɪnd/",
+      "meaning": "Thư giãn, nghỉ ngơi sau căng thẳng"
+    },
+    {
+      "word": "Sales rack",
+      "pos": "Cụm danh từ",
+      "ipa": "/seɪlz ræk/",
+      "meaning": "Giá, kệ trưng bày hàng bán"
     }
   ],
   "dupeCount": 57,
-  "updatedAt": "2026-12-20T13:51:39.986Z"
+  "updatedAt": "2026-12-22T14:40:58.509Z"
 }
