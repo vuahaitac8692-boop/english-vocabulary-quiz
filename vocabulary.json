@@ -4195,8 +4195,98 @@
       "pos": "Cụm danh từ",
       "ipa": "/seɪlz ræk/",
       "meaning": "Giá, kệ trưng bày hàng bán"
+    },
+    {
+      "word": "Challenging task",
+      "pos": "Cụm danh từ",
+      "ipa": "/ˈtʃæl.ən.dʒɪŋ tæsk/",
+      "meaning": "Nhiệm vụ đầy thử thách (HHPT)"
+    },
+    {
+      "word": "Rewarding job",
+      "pos": "Cụm danh từ",
+      "ipa": "/rɪˈwɔːr.dɪŋ dʒɑːb/",
+      "meaning": "Công việc bổ ích, đáng làm (HHPT)"
+    },
+    {
+      "word": "Demanding customer",
+      "pos": "Cụm danh từ",
+      "ipa": "/dɪˈmæn.dɪŋ ˈkʌs.tə.mər/",
+      "meaning": "Khách hàng khó tính, đòi hỏi cao (HHPT)"
+    },
+    {
+      "word": "Leading company",
+      "pos": "Cụm danh từ",
+      "ipa": "/ˈliː.dɪŋ ˈkʌm.pə.ni/",
+      "meaning": "Công ty hàng đầu (HHPT)"
+    },
+    {
+      "word": "Existing employees",
+      "pos": "Cụm danh từ",
+      "ipa": "/ɪɡˈzɪs.tɪŋ ɪmˈplɔɪ.iːz/",
+      "meaning": "Những nhân viên hiện có (HHPT)"
+    },
+    {
+      "word": "Remaining seats",
+      "pos": "Cụm danh từ",
+      "ipa": "/rɪˈmeɪ.nɪŋ siːts/",
+      "meaning": "Những chỗ ngồi còn lại (HHPT)"
+    },
+    {
+      "word": "Rising / Growing / Increasing needs",
+      "pos": "Cụm danh từ",
+      "ipa": "/ˈraɪ.zɪŋ niːdz/ /ˈɡroʊ.ɪŋ niːdz/ /ɪnˈkriː.sɪŋ niːdz/",
+      "meaning": "Nhu cầu ngày càng tăng (HHPT)"
+    },
+    {
+      "word": "Detailed plan",
+      "pos": "Cụm danh từ",
+      "ipa": "/ˈdiː.teɪld plæn/",
+      "meaning": "Kế hoạch chi tiết (QKPT)"
+    },
+    {
+      "word": "Limited time",
+      "pos": "Cụm danh từ",
+      "ipa": "/ˈlɪm.ɪ.tɪd taɪm/",
+      "meaning": "Thời gian có hạn (QKPT)"
+    },
+    {
+      "word": "Reserved seats",
+      "pos": "Cụm danh từ",
+      "ipa": "/rɪˈzɜːrvd siːts/",
+      "meaning": "Những chỗ ngồi đã được đặt trước (QKPT)"
+    },
+    {
+      "word": "Revised report",
+      "pos": "Cụm danh từ",
+      "ipa": "/rɪˈvaɪzd rɪˈpɔːrt/",
+      "meaning": "Báo cáo đã được chỉnh sửa (QKPT)"
+    },
+    {
+      "word": "Experienced employee",
+      "pos": "Cụm danh từ",
+      "ipa": "/ɪkˈspɪr.i.ənst ɪmˈplɔɪ.iː/",
+      "meaning": "Nhân viên có kinh nghiệm (QKPT)"
+    },
+    {
+      "word": "Finished product",
+      "pos": "Cụm danh từ",
+      "ipa": "/ˈfɪn.ɪʃt ˈprɑː.dʌkt/",
+      "meaning": "Sản phẩm đã hoàn thiện (QKPT)"
+    },
+    {
+      "word": "Customized item",
+      "pos": "Cụm danh từ",
+      "ipa": "/ˈkʌs.tə.maɪzd ˈaɪ.təm/",
+      "meaning": "Mặt hàng được tùy chỉnh theo yêu cầu (QKPT)"
+    },
+    {
+      "word": "Expected results",
+      "pos": "Cụm danh từ",
+      "ipa": "/ɪkˈspek.tɪd rɪˈzʌlts/",
+      "meaning": "Những kết quả được mong đợi (QKPT)"
     }
   ],
   "dupeCount": 57,
-  "updatedAt": "2026-12-22T14:40:58.509Z"
+  "updatedAt": "2026-12-22T14:42:47.425Z"
 }
