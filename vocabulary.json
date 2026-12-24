@@ -4285,8 +4285,86 @@
       "pos": "Cụm danh từ",
       "ipa": "/ɪkˈspek.tɪd rɪˈzʌlts/",
       "meaning": "Những kết quả được mong đợi (QKPT)"
+    },
+    {
+      "word": "Travel abroad",
+      "pos": "Cụm động từ",
+      "ipa": "/ˈtræv.əl əˈbrɔːd/",
+      "meaning": "Đi du lịch, công tác nước ngoài"
+    },
+    {
+      "word": "Booklet",
+      "pos": "Danh từ",
+      "ipa": "/ˈbʊk.lət/",
+      "meaning": "Sách mỏng, tập tài liệu nhỏ"
+    },
+    {
+      "word": "Distribute",
+      "pos": "Động từ",
+      "ipa": "/dɪˈstrɪb.juːt/",
+      "meaning": "Phân phát, phân phối"
+    },
+    {
+      "word": "Attendee",
+      "pos": "Danh từ",
+      "ipa": "/əˌtenˈdiː/",
+      "meaning": "Người tham dự"
+    },
+    {
+      "word": "Look forward to",
+      "pos": "Cụm động từ",
+      "ipa": "/lʊk ˈfɔːr.wərd tuː/",
+      "meaning": "Mong đợi, mong chờ"
+    },
+    {
+      "word": "Aisle seat",
+      "pos": "Cụm danh từ",
+      "ipa": "/aɪl siːt/",
+      "meaning": "Ghế ngồi cạnh lối đi"
+    },
+    {
+      "word": "Vegetarian",
+      "pos": "Tính từ / Danh từ",
+      "ipa": "/ˌvedʒ.əˈter.i.ən/",
+      "meaning": "Ăn chay / người ăn chay"
+    },
+    {
+      "word": "Take care of",
+      "pos": "Cụm động từ",
+      "ipa": "/teɪk ker əv/",
+      "meaning": "Chăm sóc, lo liệu, giải quyết"
+    },
+    {
+      "word": "Handout",
+      "pos": "Danh từ",
+      "ipa": "/ˈhæn.daʊt/",
+      "meaning": "Tài liệu phát tay"
+    },
+    {
+      "word": "Slippery",
+      "pos": "Tính từ",
+      "ipa": "/ˈslɪp.ər.i/",
+      "meaning": "Trơn trượt"
+    },
+    {
+      "word": "Commuter",
+      "pos": "Danh từ",
+      "ipa": "/kəˈmjuː.tər/",
+      "meaning": "Người đi làm, đi lại thường xuyên giữa nhà và nơi làm việc"
+    },
+    {
+      "word": "Commercial break",
+      "pos": "Cụm danh từ",
+      "ipa": "/kəˈmɜː.ʃəl breɪk/",
+      "meaning": "Giờ nghỉ quảng cáo"
+    },
+    {
+      "word": "Snowstorm",
+      "pos": "Danh từ",
+      "ipa": "/ˈsnoʊ.stɔːrm/",
+      "meaning": "Bão tuyết"
     }
   ],
   "dupeCount": 57,
-  "updatedAt": "2026-12-22T14:42:47.425Z"
+  "updatedAt": "2026-12-24T13:45:45.190Z"
 }
