@@ -4465,8 +4465,62 @@
       "pos": "Cụm giới từ",
       "ipa": "/rɪˈɡɑːrdləs əv/",
       "meaning": "Bất kể, không phân biệt"
+    },
+    {
+      "word": "Response",
+      "pos": "Danh từ",
+      "ipa": "/rɪˈspɑːns/",
+      "meaning": "Sự phản hồi, câu trả lời"
+    },
+    {
+      "word": "Approval",
+      "pos": "Danh từ",
+      "ipa": "/əˈpruːvl/",
+      "meaning": "Sự chấp thuận, phê duyệt"
+    },
+    {
+      "word": "Overtime",
+      "pos": "Trạng từ / Danh từ",
+      "ipa": "/ˈoʊvərtaɪm/",
+      "meaning": "Ngoài giờ, tăng ca"
+    },
+    {
+      "word": "Permit",
+      "pos": "Danh từ",
+      "ipa": "/ˈpɜːrmɪt/",
+      "meaning": "Giấy phép"
+    },
+    {
+      "word": "Construction site",
+      "pos": "Cụm danh từ",
+      "ipa": "/kənˈstrʌkʃn saɪt/",
+      "meaning": "Công trường xây dựng"
+    },
+    {
+      "word": "Protective helmet",
+      "pos": "Cụm danh từ",
+      "ipa": "/prəˈtektɪv ˈhelmɪt/",
+      "meaning": "Mũ bảo hộ"
+    },
+    {
+      "word": "Stationery",
+      "pos": "Danh từ",
+      "ipa": "/ˈsteɪʃəneri/",
+      "meaning": "Văn phòng phẩm"
+    },
+    {
+      "word": "Automated ticketing system",
+      "pos": "Cụm danh từ",
+      "ipa": "/ˈɔːtəmeɪtɪd ˈtɪkɪtɪŋ ˈsɪstəm/",
+      "meaning": "Hệ thống bán vé tự động"
+    },
+    {
+      "word": "Record of achievement",
+      "pos": "Cụm danh từ",
+      "ipa": "/ˈrekərd əv əˈtʃiːvmənt/",
+      "meaning": "Hồ sơ, bảng thành tích"
     }
   ],
   "dupeCount": 57,
-  "updatedAt": "2026-12-27T13:23:32.332Z"
+  "updatedAt": "2026-12-27T13:23:58.572Z"
 }
