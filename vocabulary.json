@@ -4363,8 +4363,110 @@
       "pos": "Danh từ",
       "ipa": "/ˈsnoʊ.stɔːrm/",
       "meaning": "Bão tuyết"
+    },
+    {
+      "word": "As+ chức danh/nghề nghiệp",
+      "pos": "Giới từ",
+      "ipa": "/æz/",
+      "meaning": "Với tư cách là (đứng trước chức danh, nghề nghiệp)"
+    },
+    {
+      "word": "Through",
+      "pos": "Giới từ",
+      "ipa": "/θruː/",
+      "meaning": "Thông qua, xuyên suốt"
+    },
+    {
+      "word": "Without",
+      "pos": "Giới từ",
+      "ipa": "/wɪˈðaʊt/",
+      "meaning": "Không có"
+    },
+    {
+      "word": "Against",
+      "pos": "Giới từ",
+      "ipa": "/əˈɡenst/",
+      "meaning": "Chống lại, trái với"
+    },
+    {
+      "word": "Regarding",
+      "pos": "Giới từ",
+      "ipa": "/rɪˈɡɑːrdɪŋ/",
+      "meaning": "Liên quan đến, về việc"
+    },
+    {
+      "word": "In person",
+      "pos": "Cụm trạng từ",
+      "ipa": "/ɪn ˈpɜːrsən/",
+      "meaning": "Trực tiếp, gặp mặt"
+    },
+    {
+      "word": "Under maintenance",
+      "pos": "Cụm giới từ",
+      "ipa": "/ˈʌndər ˈmeɪntənəns/",
+      "meaning": "Đang bảo trì"
+    },
+    {
+      "word": "In advance",
+      "pos": "Cụm trạng từ",
+      "ipa": "/ɪn ədˈvæns/",
+      "meaning": "Trước, trước thời hạn"
+    },
+    {
+      "word": "Until further notice",
+      "pos": "Cụm giới từ",
+      "ipa": "/ənˈtɪl ˈfɜːrðər ˈnoʊtɪs/",
+      "meaning": "Cho đến khi có thông báo mới"
+    },
+    {
+      "word": "At your convenience",
+      "pos": "Cụm trạng từ",
+      "ipa": "/æt jʊr kənˈviːniəns/",
+      "meaning": "Vào lúc thuận tiện cho bạn"
+    },
+    {
+      "word": "In / With regard to",
+      "pos": "Cụm giới từ",
+      "ipa": "/ɪn rɪˈɡɑːrd tuː/ / wɪð rɪˈɡɑːrd tuː/",
+      "meaning": "Liên quan đến"
+    },
+    {
+      "word": "In addition to",
+      "pos": "Cụm giới từ",
+      "ipa": "/ɪn əˈdɪʃən tuː/",
+      "meaning": "Ngoài ra, bên cạnh"
+    },
+    {
+      "word": "Thanks to",
+      "pos": "Cụm giới từ",
+      "ipa": "/ˈθæŋks tuː/",
+      "meaning": "Nhờ có"
+    },
+    {
+      "word": "At no extra charge",
+      "pos": "Cụm trạng từ",
+      "ipa": "/æt noʊ ˈekstrə tʃɑːrdʒ/",
+      "meaning": "Không tính thêm phí"
+    },
+    {
+      "word": "Instead of",
+      "pos": "Cụm giới từ",
+      "ipa": "/ɪnˈsted əv/",
+      "meaning": "Thay vì"
+    },
+    {
+      "word": "Except (for)",
+      "pos": "Giới từ",
+      "ipa": "/ɪkˈsept (fɔːr)/",
+      "meaning": "Ngoại trừ"
+    },
+    {
+      "word": "Regardless of",
+      "pos": "Cụm giới từ",
+      "ipa": "/rɪˈɡɑːrdləs əv/",
+      "meaning": "Bất kể, không phân biệt"
     }
   ],
   "dupeCount": 57,
-  "updatedAt": "2026-12-24T13:45:45.190Z"
+  "updatedAt": "2026-12-27T13:23:32.332Z"
 }
