@@ -4519,8 +4519,104 @@
       "pos": "Cụm danh từ",
       "ipa": "/ˈrekərd əv əˈtʃiːvmənt/",
       "meaning": "Hồ sơ, bảng thành tích"
+    },
+    {
+      "word": "Promotional event",
+      "pos": "Cụm danh từ",
+      "ipa": "/prəˈməʊ.ʃən.əl ɪˈvent/",
+      "meaning": "Sự kiện quảng bá, khuyến mãi"
+    },
+    {
+      "word": "Business trip",
+      "pos": "Cụm danh từ",
+      "ipa": "/ˈbɪz.nəs trɪp/",
+      "meaning": "Chuyến công tác"
+    },
+    {
+      "word": "Book a flight",
+      "pos": "Cụm động từ",
+      "ipa": "/bʊk ə flaɪt/",
+      "meaning": "Đặt vé máy bay"
+    },
+    {
+      "word": "Economy seat",
+      "pos": "Cụm danh từ",
+      "ipa": "/iˈkɒn.ə.mi siːt/",
+      "meaning": "Ghế hạng phổ thông"
+    },
+    {
+      "word": "Sold out",
+      "pos": "Cụm tính từ",
+      "ipa": "/səʊld aʊt/",
+      "meaning": "Bán hết, cháy vé"
+    },
+    {
+      "word": "Make a reservation",
+      "pos": "Cụm động từ",
+      "ipa": "/meɪk ə ˌrez.əˈveɪ.ʃən/",
+      "meaning": "Đặt chỗ trước"
+    },
+    {
+      "word": "Itinerary",
+      "pos": "Danh từ",
+      "ipa": "/aɪˈtɪn.ər.ər.i/",
+      "meaning": "Lịch trình (chuyến đi)"
+    },
+    {
+      "word": "Travel expenses",
+      "pos": "Cụm danh từ",
+      "ipa": "/ˈtræv.əl ɪkˈspen.sɪz/",
+      "meaning": "Chi phí đi lại, công tác"
+    },
+    {
+      "word": "Round trip",
+      "pos": "Cụm danh từ",
+      "ipa": "/ˌraʊnd ˈtrɪp/",
+      "meaning": "Chuyến đi khứ hồi"
+    },
+    {
+      "word": "Reimburse",
+      "pos": "Động từ",
+      "ipa": "/ˌriː.ɪmˈbɜːs/",
+      "meaning": "Hoàn tiền, bồi hoàn chi phí"
+    },
+    {
+      "word": "Investor",
+      "pos": "Danh từ",
+      "ipa": "/ɪnˈves.tər/",
+      "meaning": "Nhà đầu tư"
+    },
+    {
+      "word": "Bonus",
+      "pos": "Danh từ",
+      "ipa": "/ˈbəʊ.nəs/",
+      "meaning": "Tiền thưởng"
+    },
+    {
+      "word": "General manager",
+      "pos": "Cụm danh từ",
+      "ipa": "/ˌdʒen.ər.əl ˈmæn.ɪ.dʒər/",
+      "meaning": "Tổng giám đốc, quản lý chung"
+    },
+    {
+      "word": "Beverage supplier",
+      "pos": "Cụm danh từ",
+      "ipa": "/ˈbev.ər.ɪdʒ səˈplaɪ.ər/",
+      "meaning": "Nhà cung cấp đồ uống"
+    },
+    {
+      "word": "Pile up",
+      "pos": "Cụm động từ",
+      "ipa": "/paɪl ʌp/",
+      "meaning": "Chất đống, chồng chất"
+    },
+    {
+      "word": "Direct flight",
+      "pos": "Cụm danh từ",
+      "ipa": "/daɪˈrekt flaɪt/",
+      "meaning": "Chuyến bay thẳng"
     }
   ],
   "dupeCount": 57,
-  "updatedAt": "2026-12-27T13:23:58.572Z"
+  "updatedAt": "2026-12-29T02:15:31.357Z"
 }
