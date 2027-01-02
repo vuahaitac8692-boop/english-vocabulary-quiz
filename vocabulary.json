@@ -4615,8 +4615,38 @@
       "pos": "Cụm danh từ",
       "ipa": "/daɪˈrekt flaɪt/",
       "meaning": "Chuyến bay thẳng"
+    },
+    {
+      "word": "Coordinate",
+      "pos": "Động từ",
+      "ipa": "/kəʊˈɔː.dɪ.neɪt/",
+      "meaning": "Điều phối, phối hợp"
+    },
+    {
+      "word": "Inappropriate",
+      "pos": "Tính từ",
+      "ipa": "/ˌɪn.əˈprəʊ.pri.ət/",
+      "meaning": "Không phù hợp, không thích hợp"
+    },
+    {
+      "word": "Convention center",
+      "pos": "Cụm danh từ",
+      "ipa": "/kənˈven.ʃən ˌsen.tər/",
+      "meaning": "Trung tâm hội nghị"
+    },
+    {
+      "word": "Manufacturer",
+      "pos": "Danh từ",
+      "ipa": "/ˌmæn.jəˈfæk.tʃər.ər/",
+      "meaning": "Nhà sản xuất"
+    },
+    {
+      "word": "Hold a banquet",
+      "pos": "Cụm động từ",
+      "ipa": "/həʊld ə ˈbæŋ.kwɪt/",
+      "meaning": "Tổ chức tiệc chiêu đãi"
     }
   ],
   "dupeCount": 57,
-  "updatedAt": "2026-12-29T02:15:31.357Z"
+  "updatedAt": "2027-01-02T13:29:51.732Z"
 }
